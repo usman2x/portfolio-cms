@@ -17,6 +17,8 @@ import * as migration_20261005_052030_archive_filter_copy_articles from './20261
 import * as migration_20261005_064723_services_and_project_outcome from './20261005_064723_services_and_project_outcome';
 import * as migration_20261005_072721_about_featured_testimonial from './20261005_072721_about_featured_testimonial';
 import * as migration_20261007_063707_post_kind from './20261007_063707_post_kind';
+import * as migration_20261207_090544_handbook_requests_subscribers_downloads from './20261207_090544_handbook_requests_subscribers_downloads';
+import * as migration_20261207_090956_handbook_newsletter_privacy_pages from './20261207_090956_handbook_newsletter_privacy_pages';
 
 export const migrations = [
   {
@@ -112,6 +114,16 @@ export const migrations = [
   {
     up: migration_20261007_063707_post_kind.up,
     down: migration_20261007_063707_post_kind.down,
-    name: '20261007_063707_post_kind'
+    name: '20261007_063707_post_kind',
+  },
+  {
+    up: migration_20261207_090544_handbook_requests_subscribers_downloads.up,
+    down: migration_20261207_090544_handbook_requests_subscribers_downloads.down,
+    name: '20261207_090544_handbook_requests_subscribers_downloads',
+  },
+  {
+    up: migration_20261207_090956_handbook_newsletter_privacy_pages.up,
+    down: migration_20261207_090956_handbook_newsletter_privacy_pages.down,
+    name: '20261207_090956_handbook_newsletter_privacy_pages'
   },
 ];

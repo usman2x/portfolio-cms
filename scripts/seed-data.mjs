@@ -210,6 +210,19 @@ export const services = [
     ctaLabel: "Request a review",
     sortOrder: 30,
   },
+  {
+    title: "Post-quantum readiness",
+    summary:
+      "For teams that must move to post-quantum cryptography. A free readiness snapshot of your public endpoints, then a full assessment and migration plan if you need one.",
+    highlights: [
+      "Endpoint snapshot: TLS and hybrid key exchange",
+      "Cryptographic inventory and deadlines",
+      "Migration plan for TLS, VPNs and code signing",
+    ],
+    contactIntent: "Consultancy",
+    ctaLabel: "Request a snapshot",
+    sortOrder: 40,
+  },
 ].map((service) => ({ ...service, showOnHome: true, status: "published" }));
 
 // Mirrors ../portfolio/profile/experience.md; highlights lead with business outcomes.

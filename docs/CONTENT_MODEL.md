@@ -20,8 +20,8 @@ Source of truth: `src/collections/`, `src/globals/`, `src/hooks/`, `src/access/i
 | Services, Testimonials, Work Experience | `status = published` |
 | Tags | all |
 | Media | `isPublic = true` |
-| Globals | all |
-| Users, Contact Requests | none |
+| Globals | all except `handbook-settings` |
+| Users, Contact Requests, Handbook Requests, Subscribers, Private Downloads | none |
 
 ## Collections
 
@@ -88,6 +88,27 @@ Private contact-wizard submissions: `name`, `email`, `phone`, `company`, `helpTy
 `timeline`, `budget`, `context`, `wantsReply`, `preferredContact`, `status`, `sourceUrl`,
 `userAgent`. Created only through the submit endpoint; admin-only to read.
 
+### Handbook Requests (`handbook-requests`)
+
+Private leads from the `/handbook/` form: `email`, `name`, `company`, `role`, `workingOn`,
+`wantsSnapshot`, `wantsNewsletter`, `status` (`new`, `contacted`, `closed`, `spam`), and delivery
+fields `emailSent`, `downloadToken` (hidden), `linkExpiresAt`, `downloadCount`,
+`firstDownloadedAt`, `lastDownloadedAt`, plus `sourceUrl` and `userAgent`. Created only through the
+submit endpoint; admin-only to read.
+
+### Newsletter Subscribers (`subscribers`)
+
+Double opt-in list: `email` (unique), `status` (`pending`, `confirmed`, `unsubscribed`, `spam`),
+`source` (`home`, `article`, `popup`, `footer`, `handbook`, `other`), `confirmationSentAt`,
+`confirmedAt`, `unsubscribedAt`, `sourceUrl`, and hidden `confirmToken` / `unsubscribeToken`. Only
+`confirmed` subscribers may be emailed. Admin-only to read.
+
+### Private Downloads (`downloads`)
+
+PDF-only upload collection (`title`), admin-only to read. Binaries share `cms.media_blobs` with
+Media but are never served by the public media route; the handbook download endpoint is the only
+reader.
+
 ### Users (`users`)
 
 Auth collection: `name`, `role`, `isActive`. The last admin and authors referenced by posts cannot
@@ -95,7 +116,8 @@ be deleted. The auth cookie is `portfolio-token`.
 
 ## Globals
 
-All globals are publicly readable, admin-writable, and trigger the UI rebuild on save.
+All globals except `handbook-settings` are publicly readable, admin-writable, and trigger the UI
+rebuild on save. `handbook-settings` is admin-only and does not trigger a rebuild.
 
 | Global | Purpose |
 | --- | --- |
@@ -107,6 +129,7 @@ All globals are publicly readable, admin-writable, and trigger the UI rebuild on
 | `archive-settings` | Articles and projects archive titles, descriptions, SEO, filter copy, `postsPerPage`, labels |
 | `project-template` | Shared case-study labels |
 | `system-pages` | 404 and thank-you copy |
+| `handbook-settings` | Admin-only: current handbook PDF (`file`, from Private Downloads), `linkValidDays`, delivery `emailSubject` and `emailIntro`, optional `bookCallUrl` |
 
 ## Endpoints
 
@@ -115,7 +138,19 @@ All globals are publicly readable, admin-writable, and trigger the UI rebuild on
 | `GET /api/<collection>`, `GET /api/globals/<slug>` | per access model | Payload REST |
 | `GET /api/media/file/<filename>` | public media only | Binary media from `media_blobs` |
 | `POST /api/quote-requests/submit` | public, origin-restricted | Contact wizard; validates intent-specific fields and rate limit; a filled honeypot (`hp_trap_7f3k`) stores the request as `spam` instead of `new`; logs each outcome as `[contact] …` (no personal data) |
+| `POST /api/handbook-requests/submit` | public, origin-restricted | Handbook form; 3 per 15 minutes per client; stores the request, emails the requester a download link and `LEADS_NOTIFY_EMAIL` the answers, starts newsletter opt-in when ticked; honeypot stores `spam` and sends nothing; logs `[handbook] …` |
+| `GET /api/handbook/download/<token>` | link holder | Streams the configured handbook PDF and counts the download; an unknown, spam or expired token, or no PDF configured, redirects to `<UI>/handbook/?link=invalid\|expired\|unavailable` |
+| `POST /api/newsletter/subscribe` | public, origin-restricted | `{ email, source }`; sends a confirmation email (at most once per 10 minutes); same answer whether or not the address is known; logs `[newsletter] …` |
+| `GET /api/newsletter/confirm/<token>` | link holder | Confirms and redirects to `<UI>/newsletter/?status=confirmed\|invalid` |
+| `GET`/`POST /api/newsletter/unsubscribe/<token>` | link holder | Unsubscribes; `GET` redirects to `<UI>/newsletter/?status=unsubscribed`, `POST` is one-click (RFC 8058) |
 | `POST /api/rebuild-ui` | admin | Manual UI rebuild (dashboard **Rebuild UI** button) |
+
+## Email
+
+`src/lib/email.ts` configures Resend when `RESEND_API_KEY` is set (`EMAIL_FROM_ADDRESS`,
+`EMAIL_FROM_NAME`; lead alerts go to `LEADS_NOTIFY_EMAIL`). Without a key, development writes each
+email, links included, to the log; production refuses to send and the request records
+`emailSent = false`. A failed send never fails a form: the record is stored first.
 
 ## UI rebuild webhook
 

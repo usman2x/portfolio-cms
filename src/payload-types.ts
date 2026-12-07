@@ -75,6 +75,9 @@ export interface Config {
     testimonials: Testimonial;
     services: Service;
     'quote-requests': QuoteRequest;
+    'handbook-requests': HandbookRequest;
+    subscribers: Subscriber;
+    downloads: Download;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +93,9 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
+    'handbook-requests': HandbookRequestsSelect<false> | HandbookRequestsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -108,6 +114,10 @@ export interface Config {
     'archive-settings': ArchiveSetting;
     'project-template': ProjectTemplate;
     'system-pages': SystemPage;
+    'handbook-page': HandbookPage;
+    'newsletter-settings': NewsletterSetting;
+    'privacy-page': PrivacyPage;
+    'handbook-settings': HandbookSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -118,6 +128,10 @@ export interface Config {
     'archive-settings': ArchiveSettingsSelect<false> | ArchiveSettingsSelect<true>;
     'project-template': ProjectTemplateSelect<false> | ProjectTemplateSelect<true>;
     'system-pages': SystemPagesSelect<false> | SystemPagesSelect<true>;
+    'handbook-page': HandbookPageSelect<false> | HandbookPageSelect<true>;
+    'newsletter-settings': NewsletterSettingsSelect<false> | NewsletterSettingsSelect<true>;
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
+    'handbook-settings': HandbookSettingsSelect<false> | HandbookSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -439,6 +453,76 @@ export interface QuoteRequest {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-requests".
+ */
+export interface HandbookRequest {
+  id: string;
+  email: string;
+  name: string;
+  company?: string | null;
+  role?: string | null;
+  workingOn?: string | null;
+  wantsSnapshot?: boolean | null;
+  wantsNewsletter?: boolean | null;
+  status: 'new' | 'contacted' | 'closed' | 'spam';
+  emailSent?: boolean | null;
+  downloadToken?: string | null;
+  linkExpiresAt?: string | null;
+  downloadCount?: number | null;
+  firstDownloadedAt?: string | null;
+  lastDownloadedAt?: string | null;
+  sourceUrl?: string | null;
+  userAgent?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: string;
+  email: string;
+  /**
+   * Only confirmed subscribers receive the newsletter (double opt-in).
+   */
+  status: 'pending' | 'confirmed' | 'unsubscribed' | 'spam';
+  /**
+   * Where they signed up, e.g. home, article, popup, handbook.
+   */
+  source?: string | null;
+  confirmationSentAt?: string | null;
+  confirmedAt?: string | null;
+  unsubscribedAt?: string | null;
+  confirmToken?: string | null;
+  unsubscribeToken?: string | null;
+  sourceUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Files sent by private link only, such as the handbook PDF. Never public.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads".
+ */
+export interface Download {
+  id: string;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -492,6 +576,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'quote-requests';
         value: string | QuoteRequest;
+      } | null)
+    | ({
+        relationTo: 'handbook-requests';
+        value: string | HandbookRequest;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: string | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'downloads';
+        value: string | Download;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -743,6 +839,65 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   userAgent?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-requests_select".
+ */
+export interface HandbookRequestsSelect<T extends boolean = true> {
+  email?: T;
+  name?: T;
+  company?: T;
+  role?: T;
+  workingOn?: T;
+  wantsSnapshot?: T;
+  wantsNewsletter?: T;
+  status?: T;
+  emailSent?: T;
+  downloadToken?: T;
+  linkExpiresAt?: T;
+  downloadCount?: T;
+  firstDownloadedAt?: T;
+  lastDownloadedAt?: T;
+  sourceUrl?: T;
+  userAgent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  source?: T;
+  confirmationSentAt?: T;
+  confirmedAt?: T;
+  unsubscribedAt?: T;
+  confirmToken?: T;
+  unsubscribeToken?: T;
+  sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads_select".
+ */
+export interface DownloadsSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1096,6 +1251,160 @@ export interface SystemPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-page".
+ */
+export interface HandbookPage {
+  id: string;
+  seoTitle: string;
+  seoDescription: string;
+  eyebrow?: string | null;
+  title: string;
+  lead: string;
+  cover?: (string | null) | Media;
+  coverAlt?: string | null;
+  audienceTitle?: string | null;
+  audience?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  contentsTitle?: string | null;
+  contents?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  authorLine?: string | null;
+  form?: {
+    title?: string | null;
+    description?: string | null;
+    emailLabel?: string | null;
+    nameLabel?: string | null;
+    companyLabel?: string | null;
+    roleLabel?: string | null;
+    workingOnLabel?: string | null;
+    snapshotLabel?: string | null;
+    /**
+     * Empty hides the newsletter tick box.
+     */
+    newsletterLabel?: string | null;
+    submitLabel?: string | null;
+    submittingLabel?: string | null;
+    /**
+     * Shown under the form, followed by a link to the privacy page.
+     */
+    consentText?: string | null;
+    errorMessage?: string | null;
+  };
+  success?: {
+    title?: string | null;
+    message?: string | null;
+    bookCallText?: string | null;
+    bookCallLabel?: string | null;
+  };
+  /**
+   * Shown when someone arrives from an old or broken download link.
+   */
+  linkNotices?: {
+    expired?: string | null;
+    invalid?: string | null;
+    unavailable?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-settings".
+ */
+export interface NewsletterSetting {
+  id: string;
+  /**
+   * Off hides every newsletter signup on the site.
+   */
+  enabled?: boolean | null;
+  title?: string | null;
+  description?: string | null;
+  emailLabel?: string | null;
+  buttonLabel?: string | null;
+  submittingLabel?: string | null;
+  successMessage?: string | null;
+  errorMessage?: string | null;
+  popup?: {
+    /**
+     * Shown on articles only.
+     */
+    enabled?: boolean | null;
+    /**
+     * Percentage of the article read before it appears.
+     */
+    scrollDepth?: number | null;
+    /**
+     * Days before it shows again after being closed.
+     */
+    dismissDays?: number | null;
+    title?: string | null;
+    description?: string | null;
+  };
+  statusPage?: {
+    confirmedTitle?: string | null;
+    confirmedMessage?: string | null;
+    unsubscribedTitle?: string | null;
+    unsubscribedMessage?: string | null;
+    invalidTitle?: string | null;
+    invalidMessage?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page".
+ */
+export interface PrivacyPage {
+  id: string;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  title: string;
+  intro?: string | null;
+  lastUpdated?: string | null;
+  sections?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-settings".
+ */
+export interface HandbookSetting {
+  id: string;
+  /**
+   * The PDF readers receive. Requests still store and notify while this is empty.
+   */
+  file?: (string | null) | Download;
+  /**
+   * How long each emailed download link works.
+   */
+  linkValidDays: number;
+  emailSubject: string;
+  emailIntro: string;
+  /**
+   * Optional booking link added to the handbook email.
+   */
+  bookCallUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -1384,6 +1693,140 @@ export interface SystemPagesSelect<T extends boolean = true> {
   thankYouTitle?: T;
   thankYouMessage?: T;
   homeButtonLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-page_select".
+ */
+export interface HandbookPageSelect<T extends boolean = true> {
+  seoTitle?: T;
+  seoDescription?: T;
+  eyebrow?: T;
+  title?: T;
+  lead?: T;
+  cover?: T;
+  coverAlt?: T;
+  audienceTitle?: T;
+  audience?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  contentsTitle?: T;
+  contents?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  authorLine?: T;
+  form?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        emailLabel?: T;
+        nameLabel?: T;
+        companyLabel?: T;
+        roleLabel?: T;
+        workingOnLabel?: T;
+        snapshotLabel?: T;
+        newsletterLabel?: T;
+        submitLabel?: T;
+        submittingLabel?: T;
+        consentText?: T;
+        errorMessage?: T;
+      };
+  success?:
+    | T
+    | {
+        title?: T;
+        message?: T;
+        bookCallText?: T;
+        bookCallLabel?: T;
+      };
+  linkNotices?:
+    | T
+    | {
+        expired?: T;
+        invalid?: T;
+        unavailable?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-settings_select".
+ */
+export interface NewsletterSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  title?: T;
+  description?: T;
+  emailLabel?: T;
+  buttonLabel?: T;
+  submittingLabel?: T;
+  successMessage?: T;
+  errorMessage?: T;
+  popup?:
+    | T
+    | {
+        enabled?: T;
+        scrollDepth?: T;
+        dismissDays?: T;
+        title?: T;
+        description?: T;
+      };
+  statusPage?:
+    | T
+    | {
+        confirmedTitle?: T;
+        confirmedMessage?: T;
+        unsubscribedTitle?: T;
+        unsubscribedMessage?: T;
+        invalidTitle?: T;
+        invalidMessage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page_select".
+ */
+export interface PrivacyPageSelect<T extends boolean = true> {
+  seoTitle?: T;
+  seoDescription?: T;
+  title?: T;
+  intro?: T;
+  lastUpdated?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "handbook-settings_select".
+ */
+export interface HandbookSettingsSelect<T extends boolean = true> {
+  file?: T;
+  linkValidDays?: T;
+  emailSubject?: T;
+  emailIntro?: T;
+  bookCallUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
