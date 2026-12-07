@@ -16,6 +16,7 @@ import sharp from 'sharp'
 import { Downloads } from '@/collections/Downloads'
 import { HandbookRequests } from '@/collections/HandbookRequests'
 import { Media } from '@/collections/Media'
+import { NewsletterIssues } from '@/collections/NewsletterIssues'
 import { Posts } from '@/collections/Posts'
 import { QuoteRequests } from '@/collections/QuoteRequests'
 import { Services } from '@/collections/Services'
@@ -37,6 +38,7 @@ import { SiteSettings } from '@/globals/SiteSettings'
 import { SystemPages } from '@/globals/SystemPages'
 import { TestimonialsPage } from '@/globals/TestimonialsPage'
 import { emailAdapter } from '@/lib/email'
+import { startNewsletterTicker } from '@/lib/newsletterSender'
 import { migrations } from '@/migrations'
 import { rebuildUIEndpoint } from '@/endpoints/rebuildUI'
 
@@ -81,6 +83,7 @@ export default buildConfig({
     QuoteRequests,
     HandbookRequests,
     Subscribers,
+    NewsletterIssues,
     Downloads,
   ],
   endpoints: [rebuildUIEndpoint],
@@ -99,6 +102,7 @@ export default buildConfig({
     HandbookSettings,
   ],
   email: emailAdapter(),
+  onInit: startNewsletterTicker,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,

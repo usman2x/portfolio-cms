@@ -77,6 +77,7 @@ export interface Config {
     'quote-requests': QuoteRequest;
     'handbook-requests': HandbookRequest;
     subscribers: Subscriber;
+    'newsletter-issues': NewsletterIssue;
     downloads: Download;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -95,6 +96,7 @@ export interface Config {
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     'handbook-requests': HandbookRequestsSelect<false> | HandbookRequestsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    'newsletter-issues': NewsletterIssuesSelect<false> | NewsletterIssuesSelect<true>;
     downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -501,6 +503,45 @@ export interface Subscriber {
   createdAt: string;
 }
 /**
+ * Draft: nothing is sent. Scheduled: sent at the scheduled time (at the earliest 10 minutes after the article is published, so its page is live). Tick "Send a test to me" and save to preview it in your inbox.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-issues".
+ */
+export interface NewsletterIssue {
+  id: string;
+  post: string | Post;
+  /**
+   * Empty uses the subject template from the Newsletter global.
+   */
+  subject?: string | null;
+  /**
+   * Shown above the article. Empty uses the intro from the Newsletter global.
+   */
+  intro?: string | null;
+  /**
+   * Set Scheduled to send. A paused send resumes where it stopped when set to Scheduled again.
+   */
+  status: 'draft' | 'scheduled' | 'sending' | 'sent' | 'paused' | 'cancelled';
+  /**
+   * Empty when scheduling means now.
+   */
+  scheduledAt?: string | null;
+  sendTest?: boolean | null;
+  recipientCount?: number | null;
+  sentCount?: number | null;
+  failedCount?: number | null;
+  startedAt?: string | null;
+  finishedAt?: string | null;
+  lastError?: string | null;
+  /**
+   * createdAt of the last subscriber handled; a resumed send continues after it.
+   */
+  cursor?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Files sent by private link only, such as the handbook PDF. Never public.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -584,6 +625,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'subscribers';
         value: string | Subscriber;
+      } | null)
+    | ({
+        relationTo: 'newsletter-issues';
+        value: string | NewsletterIssue;
       } | null)
     | ({
         relationTo: 'downloads';
@@ -878,6 +923,27 @@ export interface SubscribersSelect<T extends boolean = true> {
   confirmToken?: T;
   unsubscribeToken?: T;
   sourceUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-issues_select".
+ */
+export interface NewsletterIssuesSelect<T extends boolean = true> {
+  post?: T;
+  subject?: T;
+  intro?: T;
+  status?: T;
+  scheduledAt?: T;
+  sendTest?: T;
+  recipientCount?: T;
+  sentCount?: T;
+  failedCount?: T;
+  startedAt?: T;
+  finishedAt?: T;
+  lastError?: T;
+  cursor?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1348,6 +1414,19 @@ export interface NewsletterSetting {
     title?: string | null;
     description?: string | null;
   };
+  /**
+   * Used for Newsletter Sends. {title} is replaced with the article title.
+   */
+  issueEmail?: {
+    subjectTemplate?: string | null;
+    intro?: string | null;
+    buttonLabel?: string | null;
+    footerText?: string | null;
+    /**
+     * Empty: publishing an article only creates a draft send for you to review. A number: the send is scheduled that many hours after publishing.
+     */
+    autoScheduleHours?: number | null;
+  };
   statusPage?: {
     confirmedTitle?: string | null;
     confirmedMessage?: string | null;
@@ -1781,6 +1860,15 @@ export interface NewsletterSettingsSelect<T extends boolean = true> {
         dismissDays?: T;
         title?: T;
         description?: T;
+      };
+  issueEmail?:
+    | T
+    | {
+        subjectTemplate?: T;
+        intro?: T;
+        buttonLabel?: T;
+        footerText?: T;
+        autoScheduleHours?: T;
       };
   statusPage?:
     | T

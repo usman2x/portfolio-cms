@@ -19,6 +19,7 @@ import * as migration_20261005_072721_about_featured_testimonial from './2026100
 import * as migration_20261007_063707_post_kind from './20261007_063707_post_kind';
 import * as migration_20261207_090544_handbook_requests_subscribers_downloads from './20261207_090544_handbook_requests_subscribers_downloads';
 import * as migration_20261207_090956_handbook_newsletter_privacy_pages from './20261207_090956_handbook_newsletter_privacy_pages';
+import * as migration_20261207_114141_newsletter_sends from './20261207_114141_newsletter_sends';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261207_090956_handbook_newsletter_privacy_pages.up,
     down: migration_20261207_090956_handbook_newsletter_privacy_pages.down,
-    name: '20261207_090956_handbook_newsletter_privacy_pages'
+    name: '20261207_090956_handbook_newsletter_privacy_pages',
+  },
+  {
+    up: migration_20261207_114141_newsletter_sends.up,
+    down: migration_20261207_114141_newsletter_sends.down,
+    name: '20261207_114141_newsletter_sends'
   },
 ];
