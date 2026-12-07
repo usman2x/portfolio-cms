@@ -71,7 +71,8 @@ export const escapeHtml = (value: string): string =>
 type Block =
   | { kind: "paragraph"; text: string }
   | { kind: "button"; label: string; href: string }
-  | { kind: "small"; text: string }
+  | { kind: "small"; text: string; link?: { label: string; href: string } }
+  | { kind: "heading"; text: string }
   | { kind: "rows"; rows: [string, string][] };
 
 // Plain, table-free layout with inline styles so it renders the same in every mail client.
@@ -83,8 +84,14 @@ export const renderEmail = (
       switch (block.kind) {
         case "paragraph":
           return `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#2f2f2f">${escapeHtml(block.text)}</p>`;
+        case "heading":
+          return `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;color:#2f2f2f;font-family:Georgia,'Times New Roman',serif;font-weight:600">${escapeHtml(block.text)}</h1>`;
         case "small":
-          return `<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6b6b6b">${escapeHtml(block.text)}</p>`;
+          return `<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6b6b6b">${escapeHtml(block.text)}${
+            block.link
+              ? ` <a href="${escapeHtml(block.link.href)}" style="color:#6b6b6b">${escapeHtml(block.link.label)}</a>`
+              : ""
+          }</p>`;
         case "button":
           return `<p style="margin:24px 0"><a href="${escapeHtml(block.href)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#e97a3c;color:#2f2f2f;font-weight:600;text-decoration:none">${escapeHtml(block.label)}</a></p>`;
         case "rows":
@@ -102,8 +109,12 @@ export const renderEmail = (
     .map((block) => {
       switch (block.kind) {
         case "paragraph":
-        case "small":
+        case "heading":
           return block.text;
+        case "small":
+          return block.link
+            ? `${block.text} ${block.link.label}: ${block.link.href}`
+            : block.text;
         case "button":
           return `${block.label}: ${block.href}`;
         case "rows":
