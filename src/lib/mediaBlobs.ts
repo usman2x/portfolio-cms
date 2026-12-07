@@ -1,5 +1,5 @@
 import { sql } from '@payloadcms/db-postgres'
-import type { PayloadRequest } from 'payload'
+import type { Payload, PayloadRequest } from 'payload'
 
 import { databaseTable } from '@/lib/databaseSchema'
 
@@ -94,3 +94,18 @@ export const buildSizeBlobs = (
   byteSize: data.byteLength,
   data,
 }))
+
+// Original bytes of an upload, for routes that serve files outside the public media route.
+export const readOriginalBlob = async (
+  payload: Payload,
+  uploadId: string,
+): Promise<{ data: Uint8Array<ArrayBuffer>; mimeType: string } | null> => {
+  const db = getExecutor({ payload } as PayloadRequest)
+  const result = (await db.execute(
+    sql`SELECT data, mime_type FROM ${databaseTable('media_blobs')} WHERE media_id = ${uploadId} AND variant = 'original' LIMIT 1`,
+  )) as { rows?: { data?: Buffer | Uint8Array; mime_type?: string }[] }
+  const row = Array.isArray(result) ? result[0] : result.rows?.[0]
+
+  if (!row?.data || !row.mime_type) return null
+  return { data: Uint8Array.from(row.data), mimeType: row.mime_type }
+}

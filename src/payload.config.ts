@@ -13,22 +13,30 @@ import { fileURLToPath } from 'node:url'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
+import { Downloads } from '@/collections/Downloads'
+import { HandbookRequests } from '@/collections/HandbookRequests'
 import { Media } from '@/collections/Media'
 import { Posts } from '@/collections/Posts'
 import { QuoteRequests } from '@/collections/QuoteRequests'
 import { Services } from '@/collections/Services'
+import { Subscribers } from '@/collections/Subscribers'
 import { Tags } from '@/collections/Tags'
 import { Testimonials } from '@/collections/Testimonials'
 import { Users } from '@/collections/Users'
 import { WorkExperience } from '@/collections/WorkExperience'
 import { AboutPage } from '@/globals/AboutPage'
+import { HandbookPage } from '@/globals/HandbookPage'
+import { HandbookSettings } from '@/globals/HandbookSettings'
 import { ArchiveSettings } from '@/globals/ArchiveSettings'
 import { HomePage } from '@/globals/HomePage'
+import { NewsletterSettings } from '@/globals/NewsletterSettings'
+import { PrivacyPage } from '@/globals/PrivacyPage'
 import { ProjectTemplate } from '@/globals/ProjectTemplate'
 import { QuotePage } from '@/globals/QuotePage'
 import { SiteSettings } from '@/globals/SiteSettings'
 import { SystemPages } from '@/globals/SystemPages'
 import { TestimonialsPage } from '@/globals/TestimonialsPage'
+import { emailAdapter } from '@/lib/email'
 import { migrations } from '@/migrations'
 import { rebuildUIEndpoint } from '@/endpoints/rebuildUI'
 
@@ -62,9 +70,35 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, 'app/(payload)/admin/importMap.js'),
     },
   },
-  collections: [Users, Tags, Media, Posts, WorkExperience, Testimonials, Services, QuoteRequests],
+  collections: [
+    Users,
+    Tags,
+    Media,
+    Posts,
+    WorkExperience,
+    Testimonials,
+    Services,
+    QuoteRequests,
+    HandbookRequests,
+    Subscribers,
+    Downloads,
+  ],
   endpoints: [rebuildUIEndpoint],
-  globals: [SiteSettings, HomePage, AboutPage, TestimonialsPage, QuotePage, ArchiveSettings, ProjectTemplate, SystemPages],
+  globals: [
+    SiteSettings,
+    HomePage,
+    AboutPage,
+    TestimonialsPage,
+    QuotePage,
+    ArchiveSettings,
+    ProjectTemplate,
+    SystemPages,
+    HandbookPage,
+    NewsletterSettings,
+    PrivacyPage,
+    HandbookSettings,
+  ],
+  email: emailAdapter(),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,
