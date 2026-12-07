@@ -21,7 +21,7 @@ Source of truth: `src/collections/`, `src/globals/`, `src/hooks/`, `src/access/i
 | Tags | all |
 | Media | `isPublic = true` |
 | Globals | all except `handbook-settings` |
-| Users, Contact Requests, Handbook Requests, Subscribers, Private Downloads | none |
+| Users, Contact Requests, Handbook Requests, Subscribers, Newsletter Sends, Private Downloads | none |
 
 ## Collections
 
@@ -103,6 +103,28 @@ Double opt-in list: `email` (unique), `status` (`pending`, `confirmed`, `unsubsc
 `confirmedAt`, `unsubscribedAt`, `sourceUrl`, and hidden `confirmToken` / `unsubscribeToken`. Only
 `confirmed` subscribers may be emailed. Admin-only to read.
 
+### Newsletter Sends (`newsletter-issues`)
+
+One newsletter email about one article: `post` (articles only), `subject` (filled from the
+Newsletter global's `issueEmail.subjectTemplate` when empty), `intro`, `status` (`draft`,
+`scheduled`, `sending`, `sent`, `paused`, `cancelled`), `scheduledAt` (empty when scheduling means
+now), `sendTest` (save with it ticked to email a test to the signed-in admin; it resets), and
+read-only progress: `recipientCount`, `sentCount`, `failedCount`, `startedAt`, `finishedAt`,
+`lastError`, hidden `cursor`. Admin-only.
+
+- Publishing an article for the first time creates its send: a draft, or scheduled
+  `issueEmail.autoScheduleHours` after publishing when that is set.
+- Editors choose Draft, Scheduled, Paused or Cancelled; Sending and Sent are set by the sender, a
+  sent issue cannot be scheduled again, and an issue being sent can only be cancelled. Scheduling
+  requires a published article.
+- The sender (`src/lib/newsletterSender.ts`) runs in the CMS process, started from Payload
+  `onInit` (warmed up by `src/instrumentation.ts`), and checks every minute. It sends the oldest
+  due issue to `confirmed` subscribers in `createdAt` order, about two emails a second, each with
+  its own unsubscribe link and `List-Unsubscribe` / one-click headers, and records the cursor after
+  each email. It waits until 10 minutes after the article's `publishedAt` so the static page is
+  live. Three failures in a row pause the issue with `lastError`; setting it to Scheduled again
+  resumes after the cursor. An issue left `sending` by a restart resumes automatically.
+
 ### Private Downloads (`downloads`)
 
 PDF-only upload collection (`title`), admin-only to read. Binaries share `cms.media_blobs` with
@@ -129,6 +151,9 @@ rebuild on save. `handbook-settings` is admin-only and does not trigger a rebuil
 | `archive-settings` | Articles and projects archive titles, descriptions, SEO, filter copy, `postsPerPage`, labels |
 | `project-template` | Shared case-study labels |
 | `system-pages` | 404 and thank-you copy |
+| `handbook-page` | `/handbook/` copy: SEO, intro, `cover`, audience and contents lists, author line, `form`, `success` and `linkNotices` copy |
+| `privacy-page` | `/privacy/`: SEO, title, intro, `lastUpdated`, `sections` (heading, body) |
+| `newsletter-settings` | `enabled`, signup copy, `popup`, `statusPage`, and `issueEmail` (article email template: `subjectTemplate` with `{title}`, `intro`, `buttonLabel`, `footerText`, `autoScheduleHours`) |
 | `handbook-settings` | Admin-only: current handbook PDF (`file`, from Private Downloads), `linkValidDays`, delivery `emailSubject` and `emailIntro`, optional `bookCallUrl` |
 
 ## Endpoints

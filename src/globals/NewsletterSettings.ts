@@ -54,6 +54,34 @@ export const NewsletterSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'issueEmail',
+      type: 'group',
+      label: 'Article email template',
+      admin: {
+        description: 'Used for Newsletter Sends. {title} is replaced with the article title.',
+      },
+      fields: [
+        { name: 'subjectTemplate', type: 'text', defaultValue: 'New article: {title}' },
+        { name: 'intro', type: 'textarea', defaultValue: 'I just published a new article.' },
+        { name: 'buttonLabel', type: 'text', defaultValue: 'Read the article' },
+        {
+          name: 'footerText',
+          type: 'textarea',
+          defaultValue: 'You are getting this because you subscribed at themuhammadusman.com.',
+        },
+        {
+          name: 'autoScheduleHours',
+          type: 'number',
+          min: 0,
+          max: 168,
+          admin: {
+            description:
+              'Empty: publishing an article only creates a draft send for you to review. A number: the send is scheduled that many hours after publishing.',
+          },
+        },
+      ],
+    },
+    {
       name: 'statusPage',
       type: 'group',
       label: 'Confirmation pages',
