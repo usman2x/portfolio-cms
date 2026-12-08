@@ -23,7 +23,11 @@ Fields, access rules, hooks and endpoints: [docs/CONTENT_MODEL.md](docs/CONTENT_
 ## Access Summary
 
 - Signing in takes the password and an authenticator-app code (`payload-totp`); everyone sets one
-  up at their first sign-in, and an unverified session can read or change nothing.
+  up at their first sign-in, and an unverified session can read or change nothing. A small patch
+  to the plugin's forms lives in `patches/` and is applied by `postinstall`.
+- The admin uses the public site's theme: its palette in light and dark mode (`custom.scss` maps
+  Payload's colour scale onto it), Newsreader/Inter/IBM Plex Mono (`src/app/fonts.ts`), and the
+  site's monogram and name (`src/components/AdminGraphics.tsx`, `public/favicon.svg`).
 - Two roles: admins write everything and manage users; editors write website content only. Leads,
   subscribers, newsletter sends, private downloads and users are admin-only.
 - Accounts are invite-only (Users → **Invite a user**). Email codes only set a password (invite or

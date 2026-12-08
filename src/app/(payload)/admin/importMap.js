@@ -27,6 +27,8 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_7bb156dc0fc2c8c87c799a92e95db4ab } from '../../../components/PostKindTabs'
+import { AdminIcon as AdminIcon_9a1874b676b04705842f901c297a6dc9 } from '../../../components/AdminGraphics'
+import { AdminLogo as AdminLogo_9a1874b676b04705842f901c297a6dc9 } from '../../../components/AdminGraphics'
 import { default as default_024b62d88b28214be05f472a87f201b3 } from '../../../components/RebuildUI'
 import { default as default_161108dac9ca2075aece0affe1fad4da } from '../../../components/ContentNav'
 import { TOTPProvider as TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
@@ -65,6 +67,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/PostKindTabs#default": default_7bb156dc0fc2c8c87c799a92e95db4ab,
+  "/components/AdminGraphics#AdminIcon": AdminIcon_9a1874b676b04705842f901c297a6dc9,
+  "/components/AdminGraphics#AdminLogo": AdminLogo_9a1874b676b04705842f901c297a6dc9,
   "/components/RebuildUI#default": default_024b62d88b28214be05f472a87f201b3,
   "/components/ContentNav#default": default_161108dac9ca2075aece0affe1fad4da,
   "payload-totp/rsc#TOTPProvider": TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512,

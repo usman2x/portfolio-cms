@@ -65,7 +65,15 @@ export default buildConfig({
   cookiePrefix: 'portfolio',
   admin: {
     user: Users.slug,
+    meta: {
+      titleSuffix: ' · Muhammad Usman CMS',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
     components: {
+      graphics: {
+        Logo: '/components/AdminGraphics#AdminLogo',
+        Icon: '/components/AdminGraphics#AdminIcon',
+      },
       beforeDashboard: ['/components/RebuildUI'],
       beforeNavLinks: ['/components/ContentNav'],
     },
