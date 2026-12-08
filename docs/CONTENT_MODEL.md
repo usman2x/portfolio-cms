@@ -10,9 +10,20 @@ Source of truth: `src/collections/`, `src/globals/`, `src/hooks/`, `src/access/i
 
 ## Access model
 
-- Writes everywhere are admin-only: a `users` record with `role = admin` and `isActive` not false.
-  Inactive admins cannot log in. The first administrator can register when no admin exists.
-- Public reads are narrow:
+- Two roles. **Admins** (`role = admin`) write everything and manage users. **Editors**
+  (`role = editor`) write website content only: Posts, Tags, Media, Work Experience, Testimonials,
+  Services and every global except `handbook-settings`. Leads, subscribers, newsletter sends,
+  private downloads, `handbook-settings` and other users are admin-only and hidden from editors'
+  navigation. Deactivated users (`isActive = false`) cannot sign in.
+- Signing in always takes the password and a code from an authenticator app (`payload-totp`
+  3.0.7, pinned, `forceSetup`). Everyone sets one up at their first sign-in; until a session has
+  passed the code check it can read or change nothing, public reads included. There is no email
+  sign-in fallback. Custom endpoints check the same through `isVerifiedAdmin`/`isVerifiedStaff`.
+- Accounts are invite-only (`POST /api/users/invite`); Payload's create-first-user page works
+  only on an empty database and makes that account an admin.
+- Public reads are narrow. Public collections and globals opt out of the plugin's access wrapper
+  (`totpPublicRead`) and wrap their read in `publicAccess`, so anonymous requests get the rule
+  below and signed-in requests still need the code check:
 
 | Content | Public read |
 | --- | --- |
@@ -133,13 +144,26 @@ reader.
 
 ### Users (`users`)
 
-Auth collection: `name`, `role`, `isActive`. The last admin and authors referenced by posts cannot
-be deleted. The auth cookie is `portfolio-token`.
+Auth collection: `name`, `role` (`admin`/`editor`), `isActive`, `status` (`invited` until the user
+sets a password, then `active`; read-only), plus the plugin's hidden `totpSecret` (never readable).
+Staff can read users (post authors); admins edit anyone, others only their own name and password.
+Admins change other users' `role` and `isActive`, never their own, and cannot delete themselves.
+The last admin and authors referenced by posts cannot be deleted. **Invite a user** above the list
+and **Reset authenticator** (lost phone) on another user's page are admin-only. The auth cookie is
+`portfolio-token`; a session that passed the code check also carries `portfolio-totp`.
+
+### Auth codes (`auth-codes`)
+
+Internal, no REST or admin access. One-time 6-digit email codes for setting a password, purpose
+`invite` or `reset`. Only an HMAC is stored; codes expire after 10 minutes, allow 5 attempts, only
+the newest works, and each account gets at most 2 a day (invites and resets together). Payload's
+emailed reset link is disabled: `/admin/forgot` redirects to `/account/set-password`, and the
+`forgot-password`/`reset-password` operations answer 403.
 
 ## Globals
 
-All globals except `handbook-settings` are publicly readable, admin-writable, and trigger the UI
-rebuild on save. `handbook-settings` is admin-only and does not trigger a rebuild.
+All globals except `handbook-settings` are publicly readable, writable by admins and editors, and
+trigger the UI rebuild on save. `handbook-settings` is admin-only and does not trigger a rebuild.
 
 | Global | Purpose |
 | --- | --- |
@@ -168,7 +192,14 @@ rebuild on save. `handbook-settings` is admin-only and does not trigger a rebuil
 | `POST /api/newsletter/subscribe` | public, origin-restricted | `{ email, source }`; sends a confirmation email (at most once per 10 minutes); same answer whether or not the address is known; logs `[newsletter] …` |
 | `GET /api/newsletter/confirm/<token>` | link holder | Confirms and redirects to `<UI>/newsletter/?status=confirmed\|invalid` |
 | `GET`/`POST /api/newsletter/unsubscribe/<token>` | link holder | Unsubscribes; `GET` redirects to `<UI>/newsletter/?status=unsubscribed`, `POST` is one-click (RFC 8058) |
-| `POST /api/rebuild-ui` | admin | Manual UI rebuild (dashboard **Rebuild UI** button) |
+| `POST /api/rebuild-ui` | verified staff | Manual UI rebuild (dashboard **Rebuild UI** button) |
+| `POST /api/tags/bulk` | verified staff | Creates missing tags from a comma or newline list |
+| `POST /api/users/invite` | verified admin | `{ email, name?, role? }`; creates an `invited` user with an unknown password and emails an invite code |
+| `POST /api/users/code` | public | `{ email }`; emails a password code in the background; same answer whether or not the account exists |
+| `POST /api/users/code/confirm` | code holder | `{ email, code, password }` (12 to 128 characters); sets the password and marks the user `active`; the authenticator stays as it was |
+| `POST /api/users/<id>/reset-totp` | verified admin | Clears another user's authenticator; they enroll again at the next sign-in |
+| `POST /api/setup-totp`, `/api/verify-totp` | signed-in user | payload-totp enrollment and code check; wrong codes count toward the 5-try lock |
+| `GET /account/set-password` | public page | Request a code and set a password (invites and forgotten passwords) |
 
 ## Email
 

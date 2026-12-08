@@ -1,5 +1,6 @@
 import type { Endpoint } from 'payload'
 
+import { isVerifiedStaff } from '@/access/isAdmin'
 import { slugify } from '@/lib/slugify'
 
 const MAX_TAGS = 100
@@ -9,9 +10,8 @@ export const bulkCreateTagsEndpoint: Endpoint = {
   path: '/bulk',
   method: 'post',
   handler: async (req) => {
-    const user = req.user as { isActive?: boolean; role?: string } | null
-    if (!user || user.role !== 'admin' || user.isActive === false) {
-      return Response.json({ message: 'Administrator access is required.' }, { status: 403 })
+    if (!(await isVerifiedStaff(req))) {
+      return Response.json({ message: 'Sign in with your authenticator code first.' }, { status: 403 })
     }
 
     const body = (await req.json?.().catch(() => null)) as { names?: unknown } | null

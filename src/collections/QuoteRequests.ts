@@ -1,11 +1,12 @@
 import type { CollectionConfig } from "payload";
 
-import { isAdmin } from "@/access/isAdmin";
+import { hiddenFromEditors, isAdmin } from "@/access/isAdmin";
 
 export const QuoteRequests: CollectionConfig = {
   slug: "quote-requests",
   labels: { singular: "Contact Request", plural: "Contact Requests" },
   admin: {
+    hidden: hiddenFromEditors,
     useAsTitle: "context",
     defaultColumns: ["helpType", "name", "email", "status", "createdAt"],
   },

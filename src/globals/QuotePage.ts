@@ -1,5 +1,5 @@
 import type { GlobalConfig } from "payload";
-import { publicGlobalAccess, publicGlobalHooks, seoFields } from "./shared";
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks, seoFields } from "./shared";
 
 const optionsField = (name: string, label: string) => ({
   name,
@@ -16,6 +16,7 @@ export const QuotePage: GlobalConfig = {
   slug: "quote-page",
   label: "Contact Page",
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     ...seoFields(),

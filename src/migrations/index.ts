@@ -20,6 +20,7 @@ import * as migration_20261007_063707_post_kind from './20261007_063707_post_kin
 import * as migration_20261207_090544_handbook_requests_subscribers_downloads from './20261207_090544_handbook_requests_subscribers_downloads';
 import * as migration_20261207_090956_handbook_newsletter_privacy_pages from './20261207_090956_handbook_newsletter_privacy_pages';
 import * as migration_20261207_114141_newsletter_sends from './20261207_114141_newsletter_sends';
+import * as migration_20261208_033650_auth_roles_totp from './20261208_033650_auth_roles_totp';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261207_114141_newsletter_sends.up,
     down: migration_20261207_114141_newsletter_sends.down,
-    name: '20261207_114141_newsletter_sends'
+    name: '20261207_114141_newsletter_sends',
+  },
+  {
+    up: migration_20261208_033650_auth_roles_totp.up,
+    down: migration_20261208_033650_auth_roles_totp.down,
+    name: '20261208_033650_auth_roles_totp'
   },
 ];

@@ -1,12 +1,13 @@
 import type { GlobalConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { hiddenFromEditors, isAdmin } from '@/access/isAdmin'
 
 // Admin-only: which PDF the handbook emails link to. A new edition is an upload in Private
 // Downloads and a change here; no deploy or UI rebuild is needed.
 export const HandbookSettings: GlobalConfig = {
   slug: 'handbook-settings',
   label: 'Handbook Settings',
+  admin: { hidden: hiddenFromEditors },
   access: {
     read: isAdmin,
     update: isAdmin,

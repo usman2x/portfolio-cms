@@ -1,5 +1,5 @@
 import type { Field, GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 const textList = (name: string, items: string[]): Field => ({
   name,
@@ -14,6 +14,7 @@ export const HandbookPage: GlobalConfig = {
   slug: 'handbook-page',
   label: 'Handbook Page',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     { name: 'seoTitle', type: 'text', required: true, defaultValue: 'Post-quantum cryptography handbook' },

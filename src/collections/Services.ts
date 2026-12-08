@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { isStaff, isStaffOrPublished, publicAccess, totpPublicRead } from '@/access/isAdmin'
 import { triggerCollectionUiDeploy } from '@/hooks/uiDeploy'
 
 // Ways a client can engage (project delivery, consultancy, architecture review, technical
@@ -13,14 +13,12 @@ export const Services: CollectionConfig = {
     defaultColumns: ['title', 'contactIntent', 'showOnHome', 'sortOrder', 'status'],
     description: 'Engagement types shown on the homepage. Add one row per way to work together.',
   },
+  custom: totpPublicRead,
   access: {
-    create: isAdmin,
-    delete: isAdmin,
-    read: ({ req }) => {
-      if (isAdmin({ req })) return true
-      return { status: { equals: 'published' } }
-    },
-    update: isAdmin,
+    create: isStaff,
+    delete: isStaff,
+    read: publicAccess(isStaffOrPublished),
+    update: isStaff,
   },
   hooks: { afterChange: [triggerCollectionUiDeploy] },
   fields: [

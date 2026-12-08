@@ -1,11 +1,12 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 // Newsletter signup copy (home page, article end, scroll popup) and the confirmation pages.
 export const NewsletterSettings: GlobalConfig = {
   slug: 'newsletter-settings',
   label: 'Newsletter',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     {

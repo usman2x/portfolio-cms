@@ -1,10 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site Settings',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     { name: 'name', type: 'text', required: true },

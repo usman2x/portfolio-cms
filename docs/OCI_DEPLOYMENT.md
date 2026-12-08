@@ -139,10 +139,12 @@ Use temporary shell variables so administrator credentials are not saved in `.en
 read -r -p "Admin email: " SEED_ADMIN_EMAIL
 read -r -s -p "Admin password: " SEED_ADMIN_PASSWORD
 echo
-export SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD
+read -r -s -p "Admin authenticator secret (base32): " SEED_ADMIN_TOTP_SECRET
+echo
+export SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD SEED_ADMIN_TOTP_SECRET
 export CMS_API_URL=http://127.0.0.1:3001
 npm run seed:core
-unset SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD CMS_API_URL
+unset SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD SEED_ADMIN_TOTP_SECRET CMS_API_URL
 ```
 
 ## Remaining production steps
@@ -153,6 +155,10 @@ unset SEED_ADMIN_EMAIL SEED_ADMIN_PASSWORD CMS_API_URL
    Page `featuredTestimonial` and a two-paragraph summary. Not checked: Work Experience highlight
    order.
 2. Confirm each save triggers a successful UI rebuild (see the UI runbook's rebuild tests).
+3. Authenticator release (migration `20261208_033650_auth_roles_totp`): right after it is live,
+   sign in at `https://cms.themuhammadusman.com/admin` and set up an authenticator app; until
+   then the existing admin session can't read or change anything. The public site keeps working
+   meanwhile. Invite further users from Users → **Invite a user**.
 
 Administer Payload only over `https://cms.themuhammadusman.com/admin`, never over plain HTTP. If HTTPS is unavailable, use an SSH tunnel instead:
 
@@ -164,8 +170,15 @@ Then open `http://localhost:3001/admin` on the local machine. Admin cookie auth 
 
 ## Admin sessions
 
-The auth cookie is `portfolio-token`. Changing its name or the CMS hostname ends existing admin
-sessions, so every administrator must log in again.
+The auth cookie is `portfolio-token`; a session that passed the authenticator check also carries
+`portfolio-totp`. Changing the cookie prefix or the CMS hostname ends existing admin sessions, so
+every administrator must log in again.
+
+**Lost authenticator.** Another admin uses **Reset authenticator** on the user's page. If the only
+admin lost theirs, on the VM in the CMS directory run
+`npm run reset:totp -- <email> --confirm` (it prints the target database first and also clears
+the sign-in lock), then sign in and set up a new one. **Lost password:** request a code at
+`/account/set-password` (two a day per account).
 
 ## FAQ
 

@@ -1,10 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks, seoFields } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks, seoFields } from './shared'
 
 export const TestimonialsPage: GlobalConfig = {
   slug: 'testimonials-page',
   label: 'Testimonials Page',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     ...seoFields(),
