@@ -1,0 +1,81 @@
+diff --git a/node_modules/payload-totp/dist/components/views/Setup/Form.js b/node_modules/payload-totp/dist/components/views/Setup/Form.js
+index 761a944..4a7c0df 100644
+--- a/node_modules/payload-totp/dist/components/views/Setup/Form.js
++++ b/node_modules/payload-totp/dist/components/views/Setup/Form.js
+@@ -46,8 +46,10 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, secret, se
+                 }));
+             } else {
+                 form.current?.reset();
++                // Only a refused code unlocks the form; after a correct one it stays disabled
++                // while the admin loads, so the code can't be submitted twice.
++                setIsPending(false);
+             }
+-            setIsPending(false);
+         }).catch((err)=>{
+             // eslint-disable-next-line no-console
+             console.error(err);
+@@ -73,6 +75,11 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, secret, se
+                 length: length,
+                 name: "token",
+                 onFilled: onFilled
++            }),
++            isPending && /*#__PURE__*/ _jsx("p", {
++                "aria-live": "polite",
++                className: "totp-pending",
++                children: "Signing you in\u2026"
+             })
+         ]
+     });
+diff --git a/node_modules/payload-totp/dist/components/views/Verify/Form.js b/node_modules/payload-totp/dist/components/views/Verify/Form.js
+index f749396..9709fc3 100644
+--- a/node_modules/payload-totp/dist/components/views/Verify/Form.js
++++ b/node_modules/payload-totp/dist/components/views/Verify/Form.js
+@@ -1,5 +1,5 @@
+ /* eslint-disable no-restricted-exports */ 'use client';
+-import { jsx as _jsx } from "react/jsx-runtime";
++import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+ import { toast } from '@payloadcms/ui';
+ import React, { useCallback, useRef, useState } from 'react';
+ import { getSafeBackURL } from '../../../utilities/getSafeBackURL.js';
+@@ -46,8 +46,10 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, serverURL
+                 }));
+             } else {
+                 form.current?.reset();
++                // Only a refused code unlocks the form; after a correct one it stays disabled
++                // while the admin loads, so the code can't be submitted twice.
++                setIsPending(false);
+             }
+-            setIsPending(false);
+         }).catch((err)=>{
+             // eslint-disable-next-line no-console
+             console.error(err);
+@@ -59,15 +61,22 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, serverURL
+         back,
+         asyncOperation
+     ]);
+-    return /*#__PURE__*/ _jsx("form", {
++    return /*#__PURE__*/ _jsxs("form", {
+         onSubmit: handleSubmit,
+         ref: form,
+-        children: /*#__PURE__*/ _jsx(OTPInput, {
+-            disabled: isPending,
+-            length: length,
+-            name: "token",
+-            onFilled: onFilled
+-        })
++        children: [
++            /*#__PURE__*/ _jsx(OTPInput, {
++                disabled: isPending,
++                length: length,
++                name: "token",
++                onFilled: onFilled
++            }),
++            isPending && /*#__PURE__*/ _jsx("p", {
++                "aria-live": "polite",
++                className: "totp-pending",
++                children: "Signing you in\u2026"
++            })
++        ]
+     });
+ }
+ 

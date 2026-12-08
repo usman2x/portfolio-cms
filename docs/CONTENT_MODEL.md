@@ -19,6 +19,9 @@ Source of truth: `src/collections/`, `src/globals/`, `src/hooks/`, `src/access/i
   3.0.7, pinned, `forceSetup`). Everyone sets one up at their first sign-in; until a session has
   passed the code check it can read or change nothing, public reads included. There is no email
   sign-in fallback. Custom endpoints check the same through `isVerifiedAdmin`/`isVerifiedStaff`.
+  `patches/payload-totp+3.0.7.patch` (applied by `patch-package` on every install) keeps the
+  setup and code forms disabled with "Signing you in…" after a correct code, instead of
+  re-enabling them while the admin loads. Re-check or drop the patch when upgrading the plugin.
 - Accounts are invite-only (`POST /api/users/invite`); Payload's create-first-user page works
   only on an empty database and makes that account an admin.
 - Public reads are narrow. Public collections and globals opt out of the plugin's access wrapper

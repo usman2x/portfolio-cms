@@ -1,3 +1,93 @@
+/* Admin theme: the public site's palette and type (portfolio-ui docs/style/STYLEGUIDE.md).
+   Payload builds every surface from the --color-base scale, so a warm ramp through the site's
+   tokens (page #F7F3EE, card #FFFFFF, text #2F2F2F, border #C9C3BD; dark page #171514, dark
+   card #221F1D) themes both modes. The doubled :root outranks Payload's own :root rules whatever
+   the stylesheet order. */
+:root:root {
+  --color-base-0: rgb(255, 255, 255);
+  --color-base-50: rgb(247, 243, 238);
+  --color-base-100: rgb(239, 233, 226);
+  --color-base-150: rgb(227, 220, 212);
+  --color-base-200: rgb(214, 207, 200);
+  --color-base-250: rgb(201, 195, 189);
+  --color-base-300: rgb(188, 182, 176);
+  --color-base-350: rgb(176, 169, 163);
+  --color-base-400: rgb(163, 157, 151);
+  --color-base-450: rgb(151, 144, 138);
+  --color-base-500: rgb(138, 131, 125);
+  --color-base-550: rgb(122, 116, 110);
+  --color-base-600: rgb(107, 101, 96);
+  --color-base-650: rgb(90, 85, 80);
+  --color-base-700: rgb(74, 69, 65);
+  --color-base-750: rgb(60, 57, 54);
+  --color-base-800: rgb(47, 45, 43);
+  --color-base-850: rgb(34, 31, 29);
+  --color-base-900: rgb(23, 21, 20);
+  --color-base-950: rgb(17, 16, 14);
+  --color-base-1000: rgb(11, 10, 9);
+
+  --site-primary: #e97a3c;
+  --site-primary-hover: #d2682c;
+  --site-on-primary: #2f2f2f;
+
+  --font-body: var(--site-font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--site-font-serif), Georgia, Cambria, serif;
+  --font-mono: var(--site-font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Light mode: the beige page with white fields and cards, as on the site. */
+html:not([data-theme='dark']):root {
+  --theme-bg: var(--color-base-50);
+  --theme-input-bg: var(--color-base-0);
+}
+
+html[data-theme='dark']:root {
+  --site-primary: #f19a64;
+  --site-primary-hover: #f4ae83;
+  --site-on-primary: #171514;
+}
+
+/* One orange primary action per view, dark label on it (the site's sunset rule). */
+.btn--style-primary {
+  --bg-color: var(--site-primary);
+  --color: var(--site-on-primary);
+  --hover-bg: var(--site-primary-hover);
+  --hover-color: var(--site-on-primary);
+}
+
+/* Headings in the site's serif. */
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-logo__name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--theme-text);
+}
+
+.admin-logo__label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--theme-elevation-600);
+}
+
+/* Shown under the authenticator boxes while the code is checked and the admin loads. */
+.totp-pending {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--theme-elevation-600);
+}
+
 .rebuild-ui-card {
   display: flex;
   align-items: center;
