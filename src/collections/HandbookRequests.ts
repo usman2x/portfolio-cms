@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { hiddenFromEditors, isAdmin } from '@/access/isAdmin'
 
 export const HandbookRequests: CollectionConfig = {
   slug: 'handbook-requests',
   labels: { singular: 'Handbook Request', plural: 'Handbook Requests' },
   admin: {
+    hidden: hiddenFromEditors,
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'company', 'wantsSnapshot', 'downloadCount', 'status', 'createdAt'],
   },

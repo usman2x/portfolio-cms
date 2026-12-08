@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { hiddenFromEditors, isAdmin } from '@/access/isAdmin'
 import {
   captureIncomingMediaBlobs,
   persistMediaBlobs,
@@ -14,6 +14,7 @@ export const Downloads: CollectionConfig = {
   slug: 'downloads',
   labels: { singular: 'Private Download', plural: 'Private Downloads' },
   admin: {
+    hidden: hiddenFromEditors,
     useAsTitle: 'title',
     defaultColumns: ['title', 'filename', 'filesize', 'updatedAt'],
     description: 'Files sent by private link only, such as the handbook PDF. Never public.',

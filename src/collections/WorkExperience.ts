@@ -1,13 +1,14 @@
 import type { CollectionConfig } from 'payload'
-import { isAdmin } from '@/access/isAdmin'
+import { isStaff, isStaffOrPublished, publicAccess, totpPublicRead } from '@/access/isAdmin'
 import { triggerCollectionUiDeploy } from '@/hooks/uiDeploy'
 
 export const WorkExperience: CollectionConfig = {
   slug: 'work-experience',
   admin: { useAsTitle: 'company', defaultColumns: ['company', 'role', 'period', 'sortOrder', 'status'] },
+  custom: totpPublicRead,
   access: {
-    create: isAdmin, delete: isAdmin, update: isAdmin,
-    read: ({ req }) => isAdmin({ req }) ? true : { status: { equals: 'published' } },
+    create: isStaff, delete: isStaff, update: isStaff,
+    read: publicAccess(isStaffOrPublished),
   },
   hooks: { afterChange: [triggerCollectionUiDeploy] },
   fields: [

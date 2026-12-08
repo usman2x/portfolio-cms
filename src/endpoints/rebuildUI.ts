@@ -1,15 +1,14 @@
 import type { Endpoint } from 'payload'
 
+import { isVerifiedStaff } from '@/access/isAdmin'
 import { requestUiDeploy } from '@/hooks/uiDeploy'
 
 export const rebuildUIEndpoint: Endpoint = {
   path: '/rebuild-ui',
   method: 'post',
   handler: async (req) => {
-    const user = req.user as { isActive?: boolean; role?: string } | null
-
-    if (!user || user.role !== 'admin' || user.isActive === false) {
-      return Response.json({ message: 'Administrator access is required.' }, { status: 403 })
+    if (!(await isVerifiedStaff(req))) {
+      return Response.json({ message: 'Sign in with your authenticator code first.' }, { status: 403 })
     }
 
     const result = await requestUiDeploy('manual.rebuild', 'manual')

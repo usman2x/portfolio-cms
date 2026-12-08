@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 const paragraphs = (...items: string[]): string => items.join('\n\n')
 
@@ -8,6 +8,7 @@ export const PrivacyPage: GlobalConfig = {
   slug: 'privacy-page',
   label: 'Privacy Page',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     { name: 'seoTitle', type: 'text', defaultValue: 'Privacy' },

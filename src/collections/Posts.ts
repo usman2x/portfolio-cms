@@ -1,7 +1,7 @@
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isAdminOrPublished } from '@/access/isAdmin'
+import { isStaff, isStaffOrPublished, publicAccess, totpPublicRead } from '@/access/isAdmin'
 import { createNewsletterIssueOnPublish } from '@/hooks/newsletterIssues'
 import {
   enforcePublishRequirements,
@@ -31,11 +31,12 @@ export const Posts: CollectionConfig = {
       beforeListTable: ['/components/PostKindTabs'],
     },
   },
+  custom: totpPublicRead,
   access: {
-    create: isAdmin,
-    delete: isAdmin,
-    read: isAdminOrPublished,
-    update: isAdmin,
+    create: isStaff,
+    delete: isStaff,
+    read: publicAccess(isStaffOrPublished),
+    update: isStaff,
   },
   versions: {
     drafts: true,

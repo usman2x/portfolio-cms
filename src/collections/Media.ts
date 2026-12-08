@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { isStaff, publicAccess, totpPublicRead } from '@/access/isAdmin'
 import {
   attachUploadedBy,
   captureIncomingMediaBlobs,
@@ -14,11 +14,12 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'filename',
   },
+  custom: totpPublicRead,
   access: {
-    create: isAdmin,
-    delete: isAdmin,
-    read: ({ req }) => {
-      if (isAdmin({ req })) {
+    create: isStaff,
+    delete: isStaff,
+    read: publicAccess(({ req }) => {
+      if (isStaff({ req })) {
         return true
       }
 
@@ -27,8 +28,8 @@ export const Media: CollectionConfig = {
           equals: true,
         },
       }
-    },
-    update: isAdmin,
+    }),
+    update: isStaff,
   },
   upload: {
     disableLocalStorage: true,

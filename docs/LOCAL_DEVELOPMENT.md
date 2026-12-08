@@ -42,6 +42,15 @@ The first development seed uploads and processes project media, so it can take a
 
 Open `http://localhost:3001/admin` and sign in with `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`.
 
+Every session also needs a code from an authenticator app. The seed signs in as the seed account
+with `SEED_ADMIN_TOTP_SECRET` (base32): on a fresh database it enrolls that account with the
+secret, afterwards it computes the code. Without it the seed stops and suggests a new secret. To
+sign in to the admin as that account, add the same secret to an authenticator app ("enter a setup
+key"). If the account was already enrolled from the browser with another secret, clear it with
+`npm run reset:totp -- <email> --confirm` and let the seed enroll it again.
+
+Without `RESEND_API_KEY`, invitation and password codes are printed in the dev server log.
+
 ## Seed choices
 
 - `npm run seed:core`: permanent site content only (case studies, tags, media, services, testimonials, work experience, globals); no articles

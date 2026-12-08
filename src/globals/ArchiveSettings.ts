@@ -1,10 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 export const ArchiveSettings: GlobalConfig = {
   slug: 'archive-settings',
   label: 'Archive Settings',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     { name: 'writingsTitle', label: 'Articles title', type: 'text', required: true },
