@@ -19,7 +19,7 @@ Evolve the CMS without weakening access controls, losing editorial data, or sile
 
 - Decide whether a field belongs in a collection, global, relationship, upload, or local UI configuration before implementing it.
 - Define field validation, requiredness, defaults, admin help text, and behavior for existing rows.
-- Keep public reads intentionally narrow. Preserve admin-only writes and authentication rules unless the requirement explicitly changes them.
+- Keep public reads intentionally narrow. Preserve the admin/editor role split and the authenticator (TOTP) requirement unless the requirement explicitly changes them. A new public collection or global needs `custom: totpPublicRead` and its read wrapped in `publicAccess(...)`, or anonymous reads break; a new custom endpoint checks `isVerifiedAdmin` or `isVerifiedStaff` (`src/access/isAdmin.ts`).
 - Public post queries must remain limited to published content; public media access must remain limited to public media.
 - Treat slug stability, publish timestamps, referenced media, referenced tags, and referenced authors as domain invariants.
 - Store API-shape adaptation in the UI CMS adapter rather than scattering Payload response assumptions across components.

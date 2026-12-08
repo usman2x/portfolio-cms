@@ -11,8 +11,10 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildConfig } from 'payload'
+import { payloadTotp } from 'payload-totp'
 import sharp from 'sharp'
 
+import { AuthCodes } from '@/collections/AuthCodes'
 import { Downloads } from '@/collections/Downloads'
 import { HandbookRequests } from '@/collections/HandbookRequests'
 import { Media } from '@/collections/Media'
@@ -85,6 +87,7 @@ export default buildConfig({
     Subscribers,
     NewsletterIssues,
     Downloads,
+    AuthCodes,
   ],
   endpoints: [rebuildUIEndpoint],
   globals: [
@@ -140,6 +143,16 @@ export default buildConfig({
       },
     ],
   }),
+  plugins: [
+    // Must stay last: it wraps the access of every collection and global added before it, so
+    // every signed-in session needs an authenticator code. Public reads opt out and re-check it
+    // for signed-in users (see src/access/isAdmin.ts).
+    payloadTotp({
+      collection: 'users',
+      forceSetup: true,
+      totp: { issuer: 'Portfolio CMS' },
+    }),
+  ],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

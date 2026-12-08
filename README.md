@@ -22,9 +22,15 @@ Fields, access rules, hooks and endpoints: [docs/CONTENT_MODEL.md](docs/CONTENT_
 
 ## Access Summary
 
-- Writes are admin-only (active `admin` users); the first administrator can self-register.
-- Public reads: published posts, services, testimonials and work experience; all tags and globals;
-  media with `isPublic = true`. Users and contact requests are never public.
+- Signing in takes the password and an authenticator-app code (`payload-totp`); everyone sets one
+  up at their first sign-in, and an unverified session can read or change nothing.
+- Two roles: admins write everything and manage users; editors write website content only. Leads,
+  subscribers, newsletter sends, private downloads and users are admin-only.
+- Accounts are invite-only (Users → **Invite a user**). Email codes only set a password (invite or
+  lost password, at `/account/set-password`); there is no email sign-in. The first administrator
+  can self-register on an empty database.
+- Public reads: published posts, services, testimonials and work experience; all tags and globals
+  except `handbook-settings`; media with `isPublic = true`. Users and leads are never public.
 
 ## Key Behaviors
 
@@ -60,7 +66,7 @@ For a local API-backed sample dataset, run the CMS on port `3001` and execute:
 npm run seed:dev
 ```
 
-The seed script logs in through `/api/users/login`, creates the first administrator through `/api/users/first-register` when necessary, and upserts the baseline through the REST routes: records are matched by slug, name, company or title and overwritten with the seed values, globals receive every field the seed defines, and nothing is deleted. It refuses non-local targets unless `ALLOW_REMOTE_SEED=true` is explicitly set.
+The seed script logs in through `/api/users/login`, creates the first administrator through `/api/users/first-register` when necessary, passes the authenticator check with `SEED_ADMIN_TOTP_SECRET` (enrolling the account with it the first time), and upserts the baseline through the REST routes: records are matched by slug, name, company or title and overwritten with the seed values, globals receive every field the seed defines, and nothing is deleted. It refuses non-local targets unless `ALLOW_REMOTE_SEED=true` is explicitly set.
 
 After seeding, open `http://localhost:3001/admin` and sign in with the seed credentials from `.env`.
 
@@ -177,7 +183,7 @@ The optional runtime `UI_DEPLOY_WEBHOOK_URL` points to the OCI loopback rebuild 
 - the chosen frontend model is static generation plus rebuild on publish
 - if `UI_DEPLOY_WEBHOOK_URL` is configured, the CMS automatically triggers the UI deployment webhook for published-post changes
 - the current UI deployment flow performs a normal static Next.js rebuild rather than an affected-page-only rebuild
-- authenticated administrators can also request the same rebuild manually from the **Public website** card on the CMS dashboard
+- signed-in admins and editors (after the authenticator check) can also request the same rebuild manually from the **Public website** card on the CMS dashboard
 - runtime blog rendering through SSR or a hybrid framework is a future option, not the current delivery model
 
 ### Test a CMS-triggered UI rebuild

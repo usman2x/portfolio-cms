@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { extname } from "node:path";
+import { Secret, TOTP } from "otpauth";
 import { globals, posts, richText, services, tags, testimonials, workExperience } from "./seed-data.mjs";
 import { markdownRichText } from "./markdown-rich-text.mjs";
 
@@ -25,6 +26,9 @@ const baseUrl = (
 ).replace(/\/+$/, "");
 const email = process.env.SEED_ADMIN_EMAIL;
 const password = process.env.SEED_ADMIN_PASSWORD;
+// The CMS asks every session for an authenticator code. The seed account uses this base32
+// secret: it enrolls with it on a fresh database and computes the code on every run.
+const totpSecret = process.env.SEED_ADMIN_TOTP_SECRET;
 
 if (!email || !password) {
   throw new Error("SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD are required.");
@@ -51,12 +55,16 @@ if (!isLocalTarget && process.env.ALLOW_REMOTE_SEED !== "true") {
   );
 }
 
+// Set once the session has passed the authenticator check; sent with every later request.
+let totpCookie = "";
+
 const request = async (pathname, { body, form, method = "GET", token } = {}) => {
   const response = await fetch(new URL(pathname, `${baseUrl}/`), {
     method,
     headers: {
       ...(body && !form ? { "content-type": "application/json" } : {}),
       ...(token ? { authorization: `JWT ${token}` } : {}),
+      ...(totpCookie ? { cookie: totpCookie } : {}),
     },
     body: form || (body ? JSON.stringify(body) : undefined),
   });
@@ -69,7 +77,7 @@ const request = async (pathname, { body, form, method = "GET", token } = {}) => 
     data = text;
   }
 
-  return { data, ok: response.ok, status: response.status };
+  return { cookies: response.headers.getSetCookie(), data, ok: response.ok, status: response.status };
 };
 
 const requireSuccess = (result, label) => {
@@ -116,6 +124,35 @@ const authorID = auth.data?.user?.id;
 if (!token || !authorID) {
   throw new Error(
     "Payload authentication succeeded without returning a token and user id."
+  );
+}
+
+if (!totpSecret) {
+  throw new Error(
+    `SEED_ADMIN_TOTP_SECRET is required: every CMS session needs an authenticator code. For a fresh local database, add for example SEED_ADMIN_TOTP_SECRET=${
+      new Secret().base32
+    } to .env; for an account that already set one up, use its secret or clear it with npm run reset:totp.`
+  );
+}
+
+// Verifies when the account already has an authenticator, otherwise enrolls it with the secret.
+// Either way the CMS answers with the cookie that marks this session as verified.
+const totpBody = () => ({
+  secret: totpSecret,
+  token: new TOTP({ secret: Secret.fromBase32(totpSecret) }).generate(),
+});
+let verification = await request("/api/verify-totp", { method: "POST", token, body: totpBody() });
+if (!verification.data?.ok) {
+  const enrollment = await request("/api/setup-totp", { method: "POST", token, body: totpBody() });
+  if (enrollment.data?.ok) verification = enrollment;
+}
+totpCookie = verification.cookies
+  .map((cookie) => cookie.split(";")[0])
+  .filter((cookie) => cookie.startsWith("portfolio-totp="))
+  .join("; ");
+if (!verification.data?.ok || !totpCookie) {
+  throw new Error(
+    `The authenticator check failed: ${JSON.stringify(verification.data)}. Check SEED_ADMIN_TOTP_SECRET.`
   );
 }
 

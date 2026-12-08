@@ -1,10 +1,11 @@
 import type { GlobalConfig } from 'payload'
-import { publicGlobalAccess, publicGlobalHooks } from './shared'
+import { publicGlobalAccess, publicGlobalCustom, publicGlobalHooks } from './shared'
 
 export const ProjectTemplate: GlobalConfig = {
   slug: 'project-template',
   label: 'Project Template',
   access: publicGlobalAccess,
+  custom: publicGlobalCustom,
   hooks: publicGlobalHooks,
   fields: [
     { name: 'backLabel', type: 'text', required: true },

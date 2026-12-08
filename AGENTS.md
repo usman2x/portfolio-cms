@@ -10,7 +10,7 @@
 
 ## Content and access rules
 
-- Preserve admin-only writes and narrow public-read rules unless a requirement explicitly changes them.
+- Preserve the role split (admins: everything; editors: website content only), the authenticator requirement on every signed-in session, and narrow public-read rules unless a requirement explicitly changes them. New public collections or globals need `totpPublicRead` and `publicAccess` (see `src/access/isAdmin.ts`); new custom endpoints check `isVerifiedAdmin` or `isVerifiedStaff`.
 - Public posts must be published; public media must have `isPublic = true`.
 - Preserve protections around published slugs, referenced media, referenced tags, and referenced authors.
 - Treat `scripts/seed-data.mjs` and the files under `scripts/core-content/` as the permanent content baseline. Articles are not part of it: development articles live in `scripts/seed-articles.local.mjs`, load only through `seed:dev`, and must never reach production.

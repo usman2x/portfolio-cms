@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, publicRead } from '@/access/isAdmin'
+import { isStaff, publicAccess, publicRead, totpPublicRead } from '@/access/isAdmin'
 import { bulkCreateTagsEndpoint } from '@/endpoints/bulkCreateTags'
 import { preventDeletingTagInUse, setTagSlug } from '@/hooks/tags'
 
@@ -13,11 +13,12 @@ export const Tags: CollectionConfig = {
     },
   },
   endpoints: [bulkCreateTagsEndpoint],
+  custom: totpPublicRead,
   access: {
-    create: isAdmin,
-    delete: isAdmin,
-    read: publicRead,
-    update: isAdmin,
+    create: isStaff,
+    delete: isStaff,
+    read: publicAccess(publicRead),
+    update: isStaff,
   },
   hooks: {
     beforeDelete: [preventDeletingTagInUse],

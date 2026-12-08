@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { hiddenFromEditors, isAdmin } from '@/access/isAdmin'
 
 export const Subscribers: CollectionConfig = {
   slug: 'subscribers',
   labels: { singular: 'Newsletter Subscriber', plural: 'Newsletter Subscribers' },
   admin: {
+    hidden: hiddenFromEditors,
     useAsTitle: 'email',
     defaultColumns: ['email', 'status', 'source', 'confirmedAt', 'createdAt'],
   },

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access/isAdmin'
+import { hiddenFromEditors, isAdmin } from '@/access/isAdmin'
 import {
   guardNewsletterIssue,
   sendNewsletterTestOnSave,
@@ -13,6 +13,7 @@ export const NewsletterIssues: CollectionConfig = {
   slug: 'newsletter-issues',
   labels: { singular: 'Newsletter Send', plural: 'Newsletter Sends' },
   admin: {
+    hidden: hiddenFromEditors,
     useAsTitle: 'subject',
     defaultColumns: ['subject', 'status', 'scheduledAt', 'sentCount', 'recipientCount', 'finishedAt'],
     description:
