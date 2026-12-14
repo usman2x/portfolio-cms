@@ -43,6 +43,7 @@ import { emailAdapter } from '@/lib/email'
 import { startNewsletterTicker } from '@/lib/newsletterSender'
 import { migrations } from '@/migrations'
 import { rebuildUIEndpoint } from '@/endpoints/rebuildUI'
+import { withSentenceCaseLabels } from '@/lib/sentenceCaseLabels'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -96,7 +97,7 @@ export default buildConfig({
     NewsletterIssues,
     Downloads,
     AuthCodes,
-  ],
+  ].map(withSentenceCaseLabels),
   endpoints: [rebuildUIEndpoint],
   globals: [
     SiteSettings,
@@ -111,7 +112,7 @@ export default buildConfig({
     NewsletterSettings,
     PrivacyPage,
     HandbookSettings,
-  ],
+  ].map(withSentenceCaseLabels),
   email: emailAdapter(),
   onInit: startNewsletterTicker,
   editor: lexicalEditor(),

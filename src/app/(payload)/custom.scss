@@ -196,3 +196,27 @@ h2 {
 .bulk-tags__message--error {
   color: var(--theme-error-500);
 }
+
+/* Authenticator screens: the site's orange focus glow instead of Payload's success blue, and
+   room for the Verify button under the code boxes. */
+.template-minimal:has(input[name='token']) {
+  --theme-success-50: color-mix(in srgb, var(--site-primary) 12%, var(--theme-input-bg, #fff));
+  --theme-success-200: color-mix(in srgb, var(--site-primary) 45%, transparent);
+  --theme-success-500: var(--site-primary);
+  --theme-success-600: var(--site-primary-hover);
+}
+
+.totp-submit {
+  display: flex;
+  margin: 1.5rem auto 0;
+}
+
+/* Articles and Projects lists (see PostKindTabs): the tabs' own "New article"/"New project"
+   replaces Payload's "Create New", and Publication type only applies to articles. */
+html[data-post-kind] .list-create-new-doc__create-new-button {
+  display: none;
+}
+
+html[data-post-kind='project'] :is(#heading-publicationType, .cell-publicationType) {
+  display: none;
+}

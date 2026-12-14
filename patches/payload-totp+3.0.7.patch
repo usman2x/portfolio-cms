@@ -27,7 +27,7 @@ index 761a944..4a7c0df 100644
          ]
      });
 diff --git a/node_modules/payload-totp/dist/components/views/Verify/Form.js b/node_modules/payload-totp/dist/components/views/Verify/Form.js
-index f749396..9709fc3 100644
+index f749396..b1539ad 100644
 --- a/node_modules/payload-totp/dist/components/views/Verify/Form.js
 +++ b/node_modules/payload-totp/dist/components/views/Verify/Form.js
 @@ -1,5 +1,5 @@
@@ -49,7 +49,7 @@ index f749396..9709fc3 100644
          }).catch((err)=>{
              // eslint-disable-next-line no-console
              console.error(err);
-@@ -59,15 +61,22 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, serverURL
+@@ -59,15 +61,30 @@ export default function OTPForm({ adminRoute, apiRoute, back, length, serverURL
          back,
          asyncOperation
      ]);
@@ -74,8 +74,54 @@ index f749396..9709fc3 100644
 +                "aria-live": "polite",
 +                className: "totp-pending",
 +                children: "Signing you in\u2026"
++            }),
++            // The code submits itself when the last digit is typed; the button covers pasting
++            // or a slow auto-fill, and says what the screen is for.
++            /*#__PURE__*/ _jsx("button", {
++                className: "btn btn--style-primary btn--size-large btn--withoutPopup totp-submit",
++                disabled: isPending,
++                type: "submit",
++                children: "Verify"
 +            })
 +        ]
      });
  }
  
+diff --git a/node_modules/payload-totp/dist/components/views/Verify/index.js b/node_modules/payload-totp/dist/components/views/Verify/index.js
+index a21a4b9..2314030 100644
+--- a/node_modules/payload-totp/dist/components/views/Verify/index.js
++++ b/node_modules/payload-totp/dist/components/views/Verify/index.js
+@@ -1,12 +1,14 @@
+ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+ import { MinimalTemplate } from '@payloadcms/next/templates';
++import { RenderServerComponent } from '@payloadcms/ui/elements/RenderServerComponent';
++import { PayloadLogo } from '@payloadcms/ui/shared';
+ import { formatAdminURL } from '@payloadcms/ui/shared';
+ import { redirect } from 'next/navigation.js';
+ import Form from './Form.js';
+ import styles from './index.module.css';
+ export const TOTPVerify = (args)=>{
+     const i18n = args.i18n;
+-    const { initPageResult: { req: { payload: { config: { routes: { admin: adminRoute, api: apiRoute }, serverURL } }, user: _user } }, pluginOptions, searchParams: { back } = {} } = args;
++    const { initPageResult: { req: { payload, payload: { config: { routes: { admin: adminRoute, api: apiRoute }, serverURL } }, user: _user } }, pluginOptions, searchParams: { back } = {} } = args;
+     const user = _user;
+     if (!user) {
+         const url = formatAdminURL({
+@@ -27,6 +29,17 @@ export const TOTPVerify = (args)=>{
+     return /*#__PURE__*/ _jsxs(MinimalTemplate, {
+         className: styles.root,
+         children: [
++            // The admin's configured logo, as on the login page.
++            RenderServerComponent({
++                Component: payload.config.admin?.components?.graphics?.Logo,
++                Fallback: PayloadLogo,
++                importMap: payload.importMap,
++                serverProps: {
++                    i18n,
++                    payload,
++                    user
++                }
++            }),
+             /*#__PURE__*/ _jsx("h1", {
+                 children: i18n.t('totpPlugin:verify:title')
+             }),

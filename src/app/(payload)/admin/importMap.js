@@ -2,7 +2,6 @@ import { ResetAuthenticator as ResetAuthenticator_7965eccada7adf92af1c9b774480e9
 import { TOTPField as TOTPField_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
 import { InviteUser as InviteUser_3faa30a63c3cd21891d3a0d81581575f } from '../../../components/InviteUser'
 import { default as default_e78113ac96e50eef5e92805b8eb0b1bf } from '../../../components/BulkTags'
-import { default as default_715ab1e428154f1ef44332197a55a09f } from '../../../components/PostKindField'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -42,7 +41,6 @@ export const importMap = {
   "payload-totp/rsc#TOTPField": TOTPField_4eaf6cb33cfb75be01716613e3c9a512,
   "/components/InviteUser#InviteUser": InviteUser_3faa30a63c3cd21891d3a0d81581575f,
   "/components/BulkTags#default": default_e78113ac96e50eef5e92805b8eb0b1bf,
-  "/components/PostKindField#default": default_715ab1e428154f1ef44332197a55a09f,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
