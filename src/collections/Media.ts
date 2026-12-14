@@ -33,14 +33,30 @@ export const Media: CollectionConfig = {
   },
   upload: {
     disableLocalStorage: true,
+    // The sizes the site shows are WebP (screenshots shrink by roughly 70% against PNG). The `og`
+    // size keeps the original format, because some link-preview crawlers don't read WebP.
+    // withoutEnlargement keeps a smaller image at its own width (still WebP) instead of skipping the
+    // size, so the site never falls back to the original. After changing sizes, run
+    // `npm run media:regenerate` to rebuild existing ones.
     imageSizes: [
       {
         name: 'thumbnail',
         width: 480,
+        formatOptions: { format: 'webp', options: { quality: 80 } },
+        withoutEnlargement: true,
       },
       {
         name: 'card',
         width: 1200,
+        formatOptions: { format: 'webp', options: { quality: 80 } },
+        withoutEnlargement: true,
+      },
+      {
+        // Wide screens at 2x (the featured gallery image), so they never fall back to the original.
+        name: 'large',
+        width: 2000,
+        formatOptions: { format: 'webp', options: { quality: 80 } },
+        withoutEnlargement: true,
       },
       {
         name: 'og',

@@ -21,6 +21,7 @@ import * as migration_20261207_090544_handbook_requests_subscribers_downloads fr
 import * as migration_20261207_090956_handbook_newsletter_privacy_pages from './20261207_090956_handbook_newsletter_privacy_pages';
 import * as migration_20261207_114141_newsletter_sends from './20261207_114141_newsletter_sends';
 import * as migration_20261208_033650_auth_roles_totp from './20261208_033650_auth_roles_totp';
+import * as migration_20261214_162144_media_large_size from './20261214_162144_media_large_size';
 
 export const migrations = [
   {
@@ -136,6 +137,11 @@ export const migrations = [
   {
     up: migration_20261208_033650_auth_roles_totp.up,
     down: migration_20261208_033650_auth_roles_totp.down,
-    name: '20261208_033650_auth_roles_totp'
+    name: '20261208_033650_auth_roles_totp',
+  },
+  {
+    up: migration_20261214_162144_media_large_size.up,
+    down: migration_20261214_162144_media_large_size.down,
+    name: '20261214_162144_media_large_size'
   },
 ];
