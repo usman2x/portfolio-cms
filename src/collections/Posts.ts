@@ -188,28 +188,13 @@ export const Posts: CollectionConfig = {
                 hidden: true,
               },
             },
-            {
-              name: 'content',
-              type: 'richText',
-              editor: lexicalEditor(),
-              admin: {
-                condition: (_, siblingData) => siblingData?.publicationType !== 'external' || siblingData?.kind === 'project',
-              },
-            },
-            {
-              name: 'coverImage',
-              type: 'relationship',
-              relationTo: 'media',
-              admin: {
-                description: 'Projects fall back to the first gallery image.',
-              },
-            },
+            // Card fields first: they are what lists and cards show, and the content can be long.
             {
               name: 'projectRole',
               type: 'text',
               admin: {
                 condition: isProject,
-                description: 'Your role, shown on project previews and the case study.',
+                description: 'Your role, shown on project cards and the case study. Required to publish a project.',
               },
             },
             {
@@ -218,17 +203,33 @@ export const Posts: CollectionConfig = {
               maxLength: 120,
               admin: {
                 condition: isProject,
-                description: 'One-line result for homepage project cards, e.g. "Test coverage raised from 10% to 80%".',
+                description: 'One-line result for project cards, e.g. "Test coverage raised from 10% to 80%". Required to publish a project.',
+              },
+            },
+            {
+              name: 'coverImage',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description: 'Shown on cards and at the top of the page. Projects fall back to the first gallery image. Best at 1600px wide or more.',
               },
             },
             {
               name: 'projectGallery',
-              type: 'relationship',
+              type: 'upload',
               relationTo: 'media',
               hasMany: true,
               admin: {
                 condition: isProject,
-                description: 'Ordered project gallery.',
+                description: 'Screenshots in the order shown; the first is the large featured image. Drag to reorder.',
+              },
+            },
+            {
+              name: 'content',
+              type: 'richText',
+              editor: lexicalEditor(),
+              admin: {
+                condition: (_, siblingData) => siblingData?.publicationType !== 'external' || siblingData?.kind === 'project',
               },
             },
           ],
@@ -253,7 +254,7 @@ export const Posts: CollectionConfig = {
             },
             {
               name: 'ogImage',
-              type: 'relationship',
+              type: 'upload',
               relationTo: 'media',
               admin: {
                 description: 'Social share image. Defaults to the cover image.',

@@ -217,15 +217,32 @@ export interface Tag {
   createdAt: string;
 }
 /**
+ * Upload PNG or JPEG, ideally 1600px wide or more. The site shows smaller WebP copies that are made automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: string;
+  /**
+   * What the image shows, for people who can't see it, e.g. "Paisy wallet home screen with balance and recent activity".
+   */
   alt: string;
+  /**
+   * Optional. Shown under the image in project galleries.
+   */
   caption?: string | null;
+  /**
+   * Set automatically.
+   */
   uploadedBy?: (string | null) | User;
+  /**
+   * A label for finding images here. It doesn't change how the image is shown.
+   */
   usageType: 'cover' | 'inline' | 'og' | 'generic';
+  /**
+   * Set automatically when a published article or project uses this image. Until then it is only visible in the admin.
+   */
   isPublic?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -309,6 +326,22 @@ export interface Post {
    */
   externalPlatform?: ('medium' | 'linkedin' | 'other') | null;
   externalCtaLabel?: string | null;
+  /**
+   * Your role, shown on project cards and the case study. Required to publish a project.
+   */
+  projectRole?: string | null;
+  /**
+   * One-line result for project cards, e.g. "Test coverage raised from 10% to 80%". Required to publish a project.
+   */
+  projectOutcome?: string | null;
+  /**
+   * Shown on cards and at the top of the page. Projects fall back to the first gallery image. Best at 1600px wide or more.
+   */
+  coverImage?: (string | null) | Media;
+  /**
+   * Screenshots in the order shown; the first is the large featured image. Drag to reorder.
+   */
+  projectGallery?: (string | Media)[] | null;
   content?: {
     root: {
       type: string;
@@ -324,22 +357,6 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  /**
-   * Projects fall back to the first gallery image.
-   */
-  coverImage?: (string | null) | Media;
-  /**
-   * Your role, shown on project previews and the case study.
-   */
-  projectRole?: string | null;
-  /**
-   * One-line result for homepage project cards, e.g. "Test coverage raised from 10% to 80%".
-   */
-  projectOutcome?: string | null;
-  /**
-   * Ordered project gallery.
-   */
-  projectGallery?: (string | Media)[] | null;
   /**
    * Defaults to the title.
    */
@@ -846,11 +863,11 @@ export interface PostsSelect<T extends boolean = true> {
   externalUrl?: T;
   externalPlatform?: T;
   externalCtaLabel?: T;
-  content?: T;
-  coverImage?: T;
   projectRole?: T;
   projectOutcome?: T;
+  coverImage?: T;
   projectGallery?: T;
+  content?: T;
   seoTitle?: T;
   seoDescription?: T;
   ogImage?: T;
