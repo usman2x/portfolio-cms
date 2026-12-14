@@ -51,16 +51,15 @@ export const Posts: CollectionConfig = {
       name: 'kind',
       type: 'select',
       required: true,
-      defaultValue: 'article',
+      // "New project" links open the create view with ?kind=project. Reading it here sets the
+      // initial form state on the server; a client effect lost the value to the form's own state.
+      defaultValue: ({ req }) => (req?.query?.kind === 'project' ? 'project' : 'article'),
       options: [
         { label: 'Article', value: 'article' },
         { label: 'Project', value: 'project' },
       ],
       admin: {
         position: 'sidebar',
-        components: {
-          Field: '/components/PostKindField',
-        },
       },
     },
     {

@@ -395,7 +395,13 @@ export interface Testimonial {
   recommendationDate?: string | null;
   sourceLabel?: string | null;
   sourceUrl?: string | null;
+  /**
+   * Shown on the home page. The home page shows only the first featured ones by sort order (1 by default; the limit is in Home page settings).
+   */
   featured?: boolean | null;
+  /**
+   * Lower numbers come first, on the home page and the testimonials page.
+   */
   sortOrder?: number | null;
   status: 'draft' | 'published';
   updatedAt: string;

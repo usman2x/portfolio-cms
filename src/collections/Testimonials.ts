@@ -54,8 +54,23 @@ export const Testimonials: CollectionConfig = {
         }
       },
     },
-    { name: 'featured', type: 'checkbox', defaultValue: false },
-    { name: 'sortOrder', type: 'number', defaultValue: 100, min: 0, index: true },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description:
+          'Shown on the home page. The home page shows only the first featured ones by sort order (1 by default; the limit is in Home page settings).',
+      },
+    },
+    {
+      name: 'sortOrder',
+      type: 'number',
+      defaultValue: 100,
+      min: 0,
+      index: true,
+      admin: { description: 'Lower numbers come first, on the home page and the testimonials page.' },
+    },
     {
       name: 'status',
       type: 'select',
