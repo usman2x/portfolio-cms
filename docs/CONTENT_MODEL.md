@@ -52,18 +52,24 @@ to the tag when `kind` is missing. Versions with drafts; `status` (draft/publish
   after publish), `author` (defaults to the signed-in user), `tags`.
 - Content tab: `title`, `excerpt`, `publicationType` (articles only: `native` or `external`),
   `externalUrl`, `externalPlatform` (medium, linkedin, other; detected from the URL when empty),
-  rich-text `content` (not for external articles), `coverImage`.
-  Projects only: `projectRole`, `projectOutcome` (one measurable result for the homepage card),
-  `projectGallery` (ordered media). Projects are always `native`.
+  then the card fields before the body: projects only `projectRole` and `projectOutcome` (one
+  measurable result for the homepage card), `coverImage`, projects only `projectGallery` (ordered
+  media), and last the rich-text `content` (not for external articles). Projects are always
+  `native`. `coverImage`, `projectGallery` and `ogImage` are upload fields (thumbnails,
+  drag-to-reorder); they store media IDs as before.
 - SEO tab (all optional; the UI falls back to title, excerpt and cover image): `seoTitle`,
   `seoDescription`, `ogImage`, `canonicalUrl`, `noindex`.
 - Hidden, kept for stored values: `externalCtaLabel` (the UI labels links from the platform),
   `readingTimeMinutes` (the UI estimates it), `featured` (unused; homepage projects come from the
   Home Page global, whose picker only offers projects).
 - Publishing requires title, slug, excerpt, publish date, and either content or (external) URL and
-  platform. Failures are returned as field validation errors, so the admin points at the field.
+  platform; a project also needs `projectRole` and `projectOutcome` (a cover stays optional, so a
+  project without images shows the placeholder tile). Failures are returned as field validation
+  errors, so the admin points at the field.
 - Hooks: defaults, slug and platform detection on validate; publish requirements on change; media
-  used by a published post is marked public; publishing triggers the UI rebuild webhook.
+  used by a published post is marked public; publishing triggers the UI rebuild webhook. Deleting a
+  post removes its draft and cancelled newsletter sends and is refused while a send is scheduled,
+  sending, paused or sent (unpublish instead).
 
 ### Services (`services`)
 
@@ -91,10 +97,14 @@ admin only; existing slugs are skipped).
 
 ### Media (`media`)
 
-Upload collection with `thumbnail` (480w), `card` (1200w) and `og` (1200×630) sizes; `alt`,
-`caption`, `uploadedBy`, `usageType`, `isPublic`. Originals and generated sizes are stored as
-binaries in the `cms.media_blobs` table and served from `/api/media/file/<filename>`. Media used by
-a published post cannot be deleted.
+Upload collection with WebP `thumbnail` (480w), `card` (1200w) and `large` (2000w) sizes, which
+keep a smaller image at its own width instead of being skipped, and an `og` (1200×630) size in the
+original format; `alt`, `caption`, `uploadedBy` (automatic), `usageType` (a label only),
+`isPublic` (set when a published post uses the image). Originals and generated sizes are stored as
+binaries in the `cms.media_blobs` table, each with its own mime type, and served from
+`/api/media/file/<filename>`. Media used by a published post cannot be deleted. After changing the
+sizes, `npm run media:regenerate -- confirm` rebuilds every image's sizes from its stored original
+(without `confirm` it is a dry run); rebuild the UI afterwards so it links the new files.
 
 ### Contact Requests (`quote-requests`)
 
