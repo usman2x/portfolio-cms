@@ -5,18 +5,18 @@ The early-stage platform suffered from slow feature delivery, low team morale, a
 
 ## Engineering features & direct impact
 
-* FastAPI Standardization & Refactoring: Restructured fragmented FastAPI repositories into a uniform architecture with strict directory organization, eliminating technical debt and resolving persistent database session leaks.
-* Data Consistency & Integrity Layer: Fixed data reflection and duplication bugs within the database layer, implementing automated QA checks to validate queries and guarantee reliable records.
-* User Journey Telemetry: Built an end-to-end event-tracking pipeline that maps funnel friction points, providing management with the user behavior data needed to stabilize retention at 80%.
-* AI Observability & Monitoring: Deployed a dedicated AI observability layer to track runtime prompts, system performance, and consumption metrics for optimal platform governance.
-* Monetization Engine & Premium Plans: Engineered a subscription billing infrastructure and premium feature gates, allowing high-tier users to buy plans without overloading core services.
-* High-Level Ad Lifecycle Systems: Re-architected the ad publishing and delivery workflow to increase item visibility while controlling free-tier system resource consumption.
-* Agile Velocity & AI Tooling: Streamlined sprint rituals and introduced AI-assisted coding through structured Cursor guidelines, accelerating engineering velocity with the exact same team size.
+* FastAPI standardization & refactoring: Restructured fragmented FastAPI repositories into a uniform architecture with strict directory organization, eliminating technical debt and resolving persistent database session leaks.
+* Data consistency & integrity layer: Fixed data reflection and duplication bugs within the database layer, implementing automated QA checks to validate queries and guarantee reliable records.
+* User journey telemetry: Built an end-to-end event-tracking pipeline that maps funnel friction points, providing management with the user behavior data needed to stabilize retention at 80%.
+* AI observability & monitoring: Deployed a dedicated AI observability layer to track runtime prompts, system performance, and consumption metrics for optimal platform governance.
+* Monetization engine & premium plans: Engineered a subscription billing infrastructure and premium feature gates, allowing high-tier users to buy plans without overloading core services.
+* High-level ad lifecycle systems: Re-architected the ad publishing and delivery workflow to increase item visibility while controlling free-tier system resource consumption.
+* Agile velocity & AI tooling: Streamlined sprint rituals and introduced AI-assisted coding through structured Cursor guidelines, accelerating engineering velocity with the exact same team size.
 
 ## The bottom line
 
-* The System: Upgraded an unstable codebase into a structured, observable AI platform with built-in telemetry and a zero-downtime refactoring deployment cycle.
-* The Business: Shifted operations from guesswork to data-backed execution, securing 80% user retention and launching premium subscription streams.
+* The system: Upgraded an unstable codebase into a structured, observable AI platform with built-in telemetry and a zero-downtime refactoring deployment cycle.
+* The business: Shifted operations from guesswork to data-backed execution, securing 80% user retention and launching premium subscription streams.
 
 ## Technical stack
 * FastAPI
