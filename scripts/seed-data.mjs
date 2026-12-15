@@ -366,7 +366,7 @@ export const globals = {
     portraitAlt: "Portrait of Muhammad Usman",
     resumeLink:
       "https://drive.google.com/file/d/1agJHhaBt9myqwyuthb_Pvj_bHcZ08GFg/view?usp=sharing",
-    email: "hafizusman313@hotmail.com",
+    email: "hello@themuhammadusman.com",
     phone: "+923217995855",
     meetingLink: "https://calendar.app.google/baTVjxZDoBMnjdip9",
     socialLinks: [
@@ -397,7 +397,7 @@ export const globals = {
   "home-page": {
     seoTitle: "AI Product Architect and Technical Co-founder",
     seoDescription:
-      "Muhammad Usman helps founders and enterprise teams turn fintech, retail and big-data problems into AI products, starting from the problem and the resources already in hand.",
+      "Muhammad Usman helps founders and enterprise teams turn fintech, retail and big-data problems into AI products, built on the resources they already have.",
     eyebrow: "AI Product Architect · Fintech · Retail · Big Data",
     headline: "From business problem to working AI product.",
     supportingText:
@@ -431,7 +431,7 @@ export const globals = {
     ],
     writingsTitle: "Articles",
     writingsDescription:
-      "Practical notes on building reliable software, data platforms, and useful AI systems.",
+      "Notes on software engineering, security, fintech and startups, plus a few personal essays on money and careers.",
     writingsArchiveLabel: "All articles",
     writingsLimit: 2,
     projectsTitle: "Selected work",
@@ -440,11 +440,12 @@ export const globals = {
     servicesDescription:
       "Choose the involvement your stage needs: a partner who owns the product, a build you can hand over, or a second opinion before you commit.",
     servicesLimit: 4,
-    // The first three case studies by `order` in ../portfolio/projects.
+    // Paisy, the newest work, then the first two case studies by `order` in ../portfolio/projects.
+    // The home page shows three.
     featuredProjectSlugs: [
+      "paisy-stablecoin-wallet",
       "capa-multi-vendor-warehouse",
       "streetapp-ai-marketplace",
-      "seulah-digital-microfinance",
     ],
     testimonialsEyebrow: "Recommendation",
     testimonialsTitle: "Trusted by the people I’ve worked with",
@@ -603,9 +604,9 @@ export const globals = {
   "archive-settings": {
     writingsTitle: "Articles",
     writingsDescription:
-      "Practical notes on building reliable software, data platforms, and useful AI systems.",
+      "Notes on software engineering, security, fintech and startups, plus a few personal essays on money and careers.",
     writingsSeoDescription:
-      "Software engineering notes on backend systems, data platforms, cloud delivery, and practical AI work.",
+      "Articles by Muhammad Usman on software engineering, post-quantum security, Islamic fintech, technical co-founding, and money and careers.",
     filterTitle: "Browse by topic",
     filterDescription:
       "Choose a topic to narrow the archive while keeping the articles easy to scan.",
@@ -744,7 +745,7 @@ const rawPosts = [
     slug: "capa-multi-vendor-warehouse",
     excerpt:
       "A multi-tenant B2B procurement network connecting US auto dealerships with warehouse inventory and accounting systems.",
-    seoTitle: "CAPA Multi-Vendor Warehouse Platform | Case Study",
+    seoTitle: "CAPA Multi-Vendor Warehouse Platform | Project Case Study",
     seoDescription:
       "Multi-tenant warehouse procurement, ERP synchronization, zero-friction onboarding, and AI-assisted order forecasting.",
     readingTimeMinutes: 5,
@@ -777,7 +778,7 @@ const rawPosts = [
     slug: "streetapp-ai-marketplace",
     excerpt:
       "Product and engineering turnaround for an AI-driven peer-to-peer marketplace in France.",
-    seoTitle: "StreetApp AI Marketplace | Case Study",
+    seoTitle: "StreetApp AI Marketplace | Project Case Study",
     seoDescription:
       "How product telemetry, backend refactoring, AI observability, and delivery improvements stabilized retention and enabled monetization.",
     readingTimeMinutes: 6,
@@ -842,7 +843,7 @@ const rawPosts = [
     slug: "seulah-digital-microfinance",
     excerpt:
       "SAMA-licensed, Sharia-compliant digital lending platform scaled to more than 25,000 customers in Saudi Arabia.",
-    seoTitle: "Seulah Digital Microfinance Platform | Case Study",
+    seoTitle: "Seulah Digital Microfinance Platform | Project Case Study",
     seoDescription:
       "Regulated fintech delivery across digital lending, KYC, credit checks, open banking, compliance, and recurring loans.",
     readingTimeMinutes: 5,
@@ -875,7 +876,7 @@ const rawPosts = [
     slug: "real-time-nemo-asr",
     excerpt:
       "Low-latency speech-to-text connecting browser audio to NVIDIA NeMo via Java and Python WebSockets.",
-    seoTitle: "Real-Time NVIDIA NeMo ASR Pipeline | Case Study",
+    seoTitle: "Real-Time NVIDIA NeMo ASR Pipeline | Project Case Study",
     seoDescription:
       "Real-time audio streaming with Angular, Spring Boot WebSockets, Python, Google Cloud, and NVIDIA NeMo.",
     readingTimeMinutes: 4,
@@ -908,7 +909,7 @@ const rawPosts = [
     slug: "banking-as-a-service-platform",
     excerpt:
       "PCI-compliant platform supporting prepaid cards, payments, fees, KYC, notifications, and customer preferences.",
-    seoTitle: "Multi-Tenant Banking-as-a-Service Platform | Case Study",
+    seoTitle: "Multi-Tenant Banking-as-a-Service Platform | Project Case Study",
     seoDescription:
       "Six-plus Spring microservices, AWS infrastructure, payment processing, KYC, fee management, and SOAP-to-REST integration.",
     readingTimeMinutes: 5,
@@ -941,9 +942,9 @@ const rawPosts = [
     slug: "paisy-stablecoin-wallet",
     excerpt:
       "A non-custodial stablecoin wallet with cards, bank deposits and global payouts, taken from proof of concept to a working dev release by a cross-border team in India and Pakistan.",
-    seoTitle: "Paisy Stablecoin Wallet and Card App | Case Study",
+    seoTitle: "Paisy Stablecoin Wallet and Card App | Project Case Study",
     seoDescription:
-      "Non-custodial MPC wallets holding USDC on Base, virtual Visa cards, US bank deposits, global payouts with locked FX quotes, an idempotent ledger and KYC/AML compliance operations.",
+      "Non-custodial MPC wallets for USDC on Base, virtual Visa cards, US bank deposits, global payouts with locked FX quotes, and KYC/AML compliance operations.",
     readingTimeMinutes: 6,
     featured: false,
     tagSlugs: ["case-study", "fintech", "mobile", "cloud", "engineering"],
@@ -961,39 +962,30 @@ const projectEnhancements = {
     projectOutcome: "Warehouses sell to dealerships straight from their own ERP, with no re-keying",
     publishedAt: projectOrderDate(1),
     referenceCaseStudy: "capa.md",
-    projectGalleryDirectory: "Capa",
-    projectGalleryCoverMatch: "12.11.16",
   },
   "streetapp-ai-marketplace": {
     projectRole: "Senior Product Engineer",
     projectOutcome: "80% user retention and the platform's first subscription revenue",
     publishedAt: projectOrderDate(2),
     referenceCaseStudy: "streetapp.md",
-    projectGalleryDirectory: "StreetApp",
-    projectGalleryCoverMatch: "11.54.21",
   },
   "seulah-digital-microfinance": {
     projectRole: "Senior Backend Engineer",
     projectOutcome: "25K+ customers served through automated, SAMA-compliant loan decisions",
     publishedAt: projectOrderDate(3),
     referenceCaseStudy: "seulah.md",
-    projectGalleryDirectory: "Seulah",
   },
   "data-landscape-scanner": {
     projectRole: "Senior Software Engineer",
     projectOutcome: "One lineage engine across 40+ technologies replaced customers' third-party tools",
     publishedAt: projectOrderDate(4),
     referenceCaseStudy: "rover.md",
-    projectGalleryDirectory: "rover",
-    projectGalleryCoverMatch: "Screenshot 2026-07-16",
   },
   "enterprise-cpq-engine": {
     projectRole: "Full-Stack Java Engineer and Team Lead",
     projectOutcome: "Complex industrial quotes in minutes instead of days, inside the CRM",
     publishedAt: projectOrderDate(5),
     referenceCaseStudy: "cpq.md",
-    projectGalleryDirectory: "CPQ",
-    projectGalleryCoverMatch: "11.46.27",
   },
   "banking-as-a-service-platform": {
     projectRole: "Backend Engineer",
@@ -1012,21 +1004,19 @@ const projectEnhancements = {
     projectOutcome: "Walmart teams build data pipelines from YAML instead of custom infrastructure",
     publishedAt: projectOrderDate(8),
     referenceCaseStudy: "udp.md",
-    projectGalleryFiles: ["UDP.jpg"],
   },
   "real-time-nemo-asr": {
     projectRole: "Full-Stack and AI Integration Engineer",
     projectOutcome: "Real-time browser transcription on a fine-tuned speech model",
     publishedAt: projectOrderDate(9),
     referenceCaseStudy: "nemo-asr.md",
-    projectGalleryFiles: ["ASR.png"],
   },
   "paisy-stablecoin-wallet": {
     projectRole: "Engineering Manager & Product Architect",
     projectOutcome: "V1 taken from proofs of concept to a working dev release of wallets, cards, bank deposits and payouts",
-    publishedAt: projectOrderDate(13),
+    // The date the case study went live, so the newest work is listed first.
+    publishedAt: "2026-11-12T00:00:00.000Z",
     referenceCaseStudy: "paisy.md",
-    projectGalleryDirectory: "Paisy",
   },
 };
 

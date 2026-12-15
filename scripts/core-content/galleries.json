@@ -1,0 +1,317 @@
+{
+  "data-landscape-scanner": [
+    {
+      "file": "01-scanner-architecture.png",
+      "alt": "Architecture: source systems (Oracle, PostgreSQL, MySQL, SQL Server, Db2, SAP HANA, Cassandra, Snowflake, Databricks, Spark, Azure Data Factory, Kafka, Amazon S3, Azure Blob, Power BI) feed the scanner's connectors, parsers and normaliser, which write data and relationship files loaded into a Neo4j graph for lineage and catalog views",
+      "caption": "Scanners read metadata from each source and load it into a graph as assets and relationships."
+    },
+    {
+      "file": "02-scan-pipeline.png",
+      "alt": "Seven scan steps: connect, discover, extract, parse, normalise, relate, load, with Akka Streams, embedded H2, Groovy and Python scripts and custom queries inside each scan",
+      "caption": "Every connector follows the same seven steps; parsing and relating carry the lineage logic."
+    },
+    {
+      "file": "03-adf-synapse-lineage.png",
+      "alt": "Worked example with made-up names: a parameterised Azure Data Factory copy pipeline and a Synapse serverless SQL view, the parameters resolved, datasets matched to linked services, and the resulting lineage chain",
+      "caption": "How a parameterised ADF pipeline and a Synapse view become lineage (illustrative names)."
+    },
+    {
+      "file": "04-connector-capabilities.png",
+      "alt": "Table of what the Azure Data Factory, Azure Synapse, Snowflake, Databricks and dbt connectors read and what each adds to lineage",
+      "caption": "What each connector reads and what it adds to lineage."
+    },
+    {
+      "file": "05-scanner-hardening.png",
+      "alt": "Three engineering areas: SQL injection fixes across 25+ scanners, 10 to 20 percent faster scans from H2 indexing and script changes, and the move from Jenkins to GitLab CI/CD",
+      "caption": "Security, performance and CI/CD work across the scanner codebase."
+    },
+    {
+      "file": "06-lineage-canvas.png",
+      "alt": "Lineage canvas showing applications, databases, schemas and objects nested inside each other, with column-level links into master data entities",
+      "caption": "Lineage canvas built from scanned metadata."
+    },
+    {
+      "file": "07-dq-impact-graph.png",
+      "alt": "Impact view for one database view, showing the upstream views that feed it and the data-quality controls and retention policy linked to it",
+      "caption": "A view, what feeds it, and the data-quality controls that depend on it."
+    },
+    {
+      "file": "08-catalog-coverage.png",
+      "alt": "Catalog dashboard with filters and completeness scores for general and governance attributes, broken down by application and business domain",
+      "caption": "Catalog completeness by application and business domain."
+    },
+    {
+      "file": "09-dq-rules-report.png",
+      "alt": "Data-quality report listing rules on a phone number column, with rule type, filter condition, and processed, passed and failed row counts",
+      "caption": "Data-quality rule results for a column."
+    }
+  ],
+  "unified-data-platform": [
+    {
+      "file": "01-connector-architecture.png",
+      "alt": "UDP architecture: source connectors (Kafka, Amazon S3, BigQuery, Snowflake, SQL Server, REST APIs, Cassandra, HDFS) feeding Apache Beam and Spark processing on managed Apache Airflow, then destination connectors (Kafka, S3, BigQuery, Snowflake, SQL Server, REST APIs, Oracle, SAP), running on Azure, GCP and private cloud",
+      "caption": "Shared connectors move data between any source and destination."
+    },
+    {
+      "file": "02-pipeline-lifecycle.png",
+      "alt": "UDP pipeline lifecycle in five steps: define in YAML or low-code, automated end-to-end tests, deploy to managed Airflow, run on Beam or Spark, monitor through Notebook and Airflow APIs",
+      "caption": "From a YAML definition to a running, monitored pipeline."
+    },
+    {
+      "file": "03-quality-gates.png",
+      "alt": "CI/CD flow with a SonarQube quality gate, test coverage rising from 10% to 80%, P1 issues eliminated and OWASP vulnerabilities reduced",
+      "caption": "SonarQube quality gates in CI/CD; coverage from 10% to 80%."
+    }
+  ],
+  "error-reprocessing-tool": [
+    {
+      "file": "01-ert-architecture.png",
+      "alt": "ERT architecture: on-premise source to Azure destination through Kafka connectors and Azure Event Hubs, with failed events flowing to the ERT Sync tool, a domain-partitioned Azure SQL database, the ERT API, Scheduler and UI dashboard, and replay back to the original topic",
+      "caption": "Error recovery built beside the migration pipeline."
+    },
+    {
+      "file": "02-error-recovery-loop.png",
+      "alt": "Six-step recovery loop: captured from Event Hubs, stored by domain, inspected on the dashboard, retried automatically or manually, republished to the original Kafka topic, delivered to the destination",
+      "caption": "From failed record to delivered record."
+    },
+    {
+      "file": "03-ert-components.png",
+      "alt": "The four ERT services, Sync tool, API, UI and Scheduler, with their responsibilities, running on Azure Container Instances, Azure Event Hubs and Azure SQL",
+      "caption": "Four focused services: Sync, API, UI and Scheduler."
+    }
+  ],
+  "capa-multi-vendor-warehouse": [
+    {
+      "file": "01-network-sales-dashboard.png",
+      "alt": "CAPA master dashboard with network administration menu, 90-day sales trend, low stock alerts and top selling products, each highlighted and numbered",
+      "caption": "The whole network on one screen."
+    },
+    {
+      "file": "02-llm-order-forecasting.png",
+      "alt": "CAPA LLM analysis screen highlighting the OpenAI key setting, token and cost totals, a cached analysis and predicted reorder months per invoice",
+      "caption": "AI forecasting with token use and cost tracked per order."
+    },
+    {
+      "file": "03-cross-vendor-order-management.png",
+      "alt": "CAPA order management list highlighting status and vendor filters, fulfilment status, order value and gross profit, and order source",
+      "caption": "One order book across every vendor."
+    },
+    {
+      "file": "04-white-label-storefront.png",
+      "alt": "CAPA white-label settings highlighting store branding, configurable search filters, the customer interface preview and featured products",
+      "caption": "Each warehouse brands its own dealer storefront."
+    },
+    {
+      "file": "05-dealership-ordering-home.png",
+      "alt": "CAPA dealership portal home highlighting CSV or XLSX stock upload, single and multi stock number search, year-to-date savings and repeat last order",
+      "caption": "Dealership ordering: upload, search or repeat the last order."
+    },
+    {
+      "file": "06-invoice-lifecycle.png",
+      "alt": "CAPA completed invoices screen highlighting the order lifecycle menu, invoice search by number and date, gross profit per invoice and list actions",
+      "caption": "Every order tracked through to the invoice."
+    },
+    {
+      "file": "07-ai-predicted-orders.png",
+      "alt": "CAPA predicted orders screen highlighting the generate prediction action, suggestions awaiting dealer review, predicted months and edit or delete actions",
+      "caption": "AI-suggested orders, reviewed by the dealership before they are placed."
+    },
+    {
+      "file": "08-dealership-stock-search.png",
+      "alt": "CAPA stock search results highlighting the search bar, stock number and OE cross-reference, dealer net, part price and gross profit, and add to cart",
+      "caption": "Stock search with price and margin on every part."
+    }
+  ],
+  "streetapp-ai-marketplace": [
+    {
+      "file": "01-growth-engagement-overview.png",
+      "alt": "StreetApp growth and engagement dashboard highlighting headline metrics, engaged versus idle monthly signups, ads created versus published, and verified email rate",
+      "caption": "Every signup traced to real activity."
+    },
+    {
+      "file": "02-ads-and-ai-usage.png",
+      "alt": "StreetApp ads and content analytics highlighting listing and AI token totals, plain-language insights, ad publish rate over time and AI token usage",
+      "caption": "Where listings stall, and where AI helps."
+    },
+    {
+      "file": "03-engagement-funnel.png",
+      "alt": "StreetApp acquisition and engagement analytics highlighting the drop-off alert, engagement depth from signup to chat, and sign-up channels by month",
+      "caption": "Finding the friction in the funnel."
+    },
+    {
+      "file": "04-map-marketplace.png",
+      "alt": "StreetApp mobile Explore Market map highlighting category filters, the list view toggle, a priced listing pin and the Sell button",
+      "caption": "A marketplace you browse on a map."
+    },
+    {
+      "file": "05-account-menu-premium.png",
+      "alt": "StreetApp mobile menu highlighting profile, ads, messages, notifications and favorites, the Premium plan, and log out and delete account",
+      "caption": "Account, ads and the Premium plan in one menu."
+    },
+    {
+      "file": "06-my-ads-drafts.png",
+      "alt": "StreetApp My Ads screen highlighting active, draft and inactive tabs, a saved draft listing with price, and its edit and delete buttons",
+      "caption": "Drafts that don't get lost."
+    },
+    {
+      "file": "07-notification-preferences.png",
+      "alt": "StreetApp notification preferences highlighting auto-saved settings, buyer search and nearby ad alerts, draft reminders and seller nudges",
+      "caption": "Notifications that bring buyers and sellers back."
+    },
+    {
+      "file": "08-buyer-seller-messages.png",
+      "alt": "StreetApp messages screen highlighting a buyer conversation tied to a listing with its price, and the bottom navigation bar",
+      "caption": "Buyers and sellers talk in the app."
+    }
+  ],
+  "enterprise-cpq-engine": [
+    {
+      "file": "01-quote-flow.png",
+      "alt": "Seven-step pump quote flow: open from the CRM, enter the duty point, choose product lines, compare results, configure and price, group the quote, generate documents, with CRM integration, concurrent quotes and built-in grouping marked as custom work",
+      "caption": "From the CRM to a priced pump quote, with the customised steps marked."
+    },
+    {
+      "file": "02-concurrent-quote-processing.png",
+      "alt": "Simplified in-memory publish-subscribe model: quote actions from several sales engineers published as events, processed by quotation subscribers and persisted through a JSON-based layer",
+      "caption": "In-memory pub-sub lets several quotations be worked on at the same time."
+    },
+    {
+      "file": "03-quote-grouping-model.png",
+      "alt": "Illustrative quote with groups, subgroups and pump line items in an expanding view, next to the JSON document that stores it",
+      "caption": "Quote groups and subgroups, and the JSON behind them (illustrative names)."
+    },
+    {
+      "file": "04-workspace.png",
+      "alt": "Selection tool workspace with shortcuts to projects, quotes and customers, a start-selection button, search, and recently saved work",
+      "caption": "Workspace: projects, quotes, customers and recent work."
+    },
+    {
+      "file": "05-duty-point-inputs.png",
+      "alt": "Duty point inputs for flow, head, load profile, supply frequency and speed criteria, next to the list of pump product lines to search",
+      "caption": "Duty point inputs and product lines."
+    },
+    {
+      "file": "06-selection-results.png",
+      "alt": "Selection results table of pump sizes with speed, efficiency, rated power, NPSHr, maximum power and percentage of best efficiency point",
+      "caption": "Pump sizes that meet the duty point, compared side by side."
+    },
+    {
+      "file": "07-performance-curve.png",
+      "alt": "Performance curves for a selected pump showing head, efficiency, power and NPSHr at the duty point, with curve options and save",
+      "caption": "Performance curve for a selected pump."
+    },
+    {
+      "file": "08-quote-documents.png",
+      "alt": "Documents list for a selected pump including datasheets, curves, life cycle cost, price sheets, manuals and specifications, with PDF and ZIP generation",
+      "caption": "Technical and commercial documents for the quote."
+    }
+  ],
+  "seulah-digital-microfinance": [
+    {
+      "file": "01-mobile-journey.png",
+      "alt": "Seulah mobile application journey showing account creation, financing details, and financial information entry",
+      "caption": "Account creation, finance selection, and eligibility data entry."
+    },
+    {
+      "file": "02-platform-architecture.png",
+      "alt": "Seulah platform architecture: customer app and admin portal through an API gateway to Spring Boot microservices (auth, CMS, loan origination, document management, notifications), PostgreSQL and Oracle Cloud storage, and integrations with Nafath, Absher, Lean, GOSI, NCGR, SIMAH, AML, KYC, SMS and email",
+      "caption": "An API-first lending platform connected to Saudi government, banking and credit systems."
+    },
+    {
+      "file": "03-loan-application-journey.png",
+      "alt": "Ten-step Seulah customer journey from sign-up, Nafath identity, Lean bank link, salary match, SIMAH credit and AML screening to affordability, offer, contract and disbursement, with per-step status tracking and admin bypass",
+      "caption": "From sign-up to disbursement, with every step tracked."
+    },
+    {
+      "file": "04-salary-verification-open-banking.png",
+      "alt": "Flow showing salary fetched through Lean open banking after bank account verification, then matched against GOSI and NCGR records before the SIMAH credit check, with reject and retry paths",
+      "caption": "Salary verified from bank data and government records."
+    },
+    {
+      "file": "05-affordability-dbr-engine.png",
+      "alt": "Affordability engine taking verified income, SIMAH liabilities, declared expenses and admin-set DBR rules through four stages to a loan offer or automatic rejection",
+      "caption": "A rules-based DBR engine sets the eligible instalment."
+    },
+    {
+      "file": "06-security-identity-layer.png",
+      "alt": "Auth service overview: password and SMS OTP sign-in, signed JWT and per-request checks, with account protection, device and number binding, role-based access control and governance",
+      "caption": "Two-factor sign-in, device binding, roles and an audit trail."
+    }
+  ],
+  "real-time-nemo-asr": [
+    {
+      "file": "01-streaming-architecture.png",
+      "alt": "Architecture: an Angular web app and a mobile app stream microphone audio over WebSockets to a Spring Boot middleware, which relays it over a secured WebSocket to an NVIDIA NeMo ASR server on a Google Cloud VM behind a firewall; transcript text flows back",
+      "caption": "Web and mobile clients stream audio through a Java middleware to NeMo and get text back."
+    },
+    {
+      "file": "02-streaming-timeline.png",
+      "alt": "Illustrative timeline of a spoken phrase split into audio frames sent to the server, with the on-screen transcript growing word by word, and five stages: capture, send, relay, transcribe, return",
+      "caption": "Audio is sent in frames and the transcript grows while the person speaks."
+    },
+    {
+      "file": "03-web-and-mobile-clients.png",
+      "alt": "Concept screens of the web transcription page and a mobile speaking-practice screen, both showing live transcript text, with four usage steps",
+      "caption": "One transcription backend used by the web app and the mobile app (concept screens)."
+    }
+  ],
+  "banking-as-a-service-platform": [
+    {
+      "file": "01-baas-overview.png",
+      "alt": "Overview of a multi-tenant, PCI-compliant prepaid card platform on AWS: card lifecycle from activation to settlement and the six services behind it",
+      "caption": "Prepaid card programs for B2B clients, on six services."
+    },
+    {
+      "file": "02-system-architecture.png",
+      "alt": "Architecture: Android app and web pages connect to card activation and KYC and user preferences services; the payment network feeds transaction processing, Amazon SQS, fee management and notifications; fees return to the payment network through the middleware; encrypted Amazon RDS",
+      "caption": "How the six services connect cardholders, SQS, RDS and the payment network."
+    },
+    {
+      "file": "03-transaction-flow.png",
+      "alt": "Sequence diagram of one card transaction: payment network, transaction service, SQS, fee service, middleware SOAP call, notification service reading user preferences, and the cardholder notification, plus a scheduled job for monthly and inactivity fees",
+      "caption": "One transaction, from the payment network to the fee and the notification."
+    },
+    {
+      "file": "04-fees-and-middleware.png",
+      "alt": "Fee engine with per-transaction, monthly and inactivity fees and their triggers, rules by card type and client preferences, and the middleware translating REST into the processor's SOAP API",
+      "caption": "Fee types, their triggers, and the REST-to-SOAP middleware."
+    },
+    {
+      "file": "05-android-concept-screens.png",
+      "alt": "Four concept Android screens: activate card, verify identity, card balance with transactions and fees, and notification preferences by channel, each with the service behind it",
+      "caption": "Concept Android screens showing how a cardholder uses the platform."
+    }
+  ],
+  "paisy-stablecoin-wallet": [
+    {
+      "file": "01-app-screens-overview.png",
+      "alt": "Four Paisy app screens side by side: home balance, receive USDC on Base, a ready virtual Visa card and a global payout review.",
+      "caption": "Four core screens of the Paisy dev release (test data)."
+    },
+    {
+      "file": "02-home-balance-and-activity.png",
+      "alt": "Paisy home screen with total balance, send, receive, accounts and cards shortcuts, and recent activity with review, pending and completed statuses.",
+      "caption": "Home: one balance, quick actions and live transaction statuses."
+    },
+    {
+      "file": "03-receive-usdc-on-base.png",
+      "alt": "Receive stablecoins screen with a QR code, USDC asset, Base network, the wallet address and a warning to send only USDC on Base.",
+      "caption": "Receive USDC on Base straight into the user's own wallet."
+    },
+    {
+      "file": "04-virtual-card-ready.png",
+      "alt": "Get a card screen confirming a Paisy virtual Visa card ending 5011 is ready to use.",
+      "caption": "A virtual Visa card issued and ready to spend the wallet balance."
+    },
+    {
+      "file": "05-global-payout-quote.png",
+      "alt": "Review payment screen for a SEPA bank transfer to Germany: 100 USDC sent at 0.92 EUR per USDC, 92 EUR received, network fee paid by Paisy and a quote timer.",
+      "caption": "Global payout: a locked FX quote from USDC to a local bank transfer."
+    },
+    {
+      "file": "06-admin-deposit-detail.png",
+      "alt": "Admin panel deposit detail showing a 100 USDC deposit with summary, provider state, risk state cleared, and deposit, refund and transaction hash references.",
+      "caption": "Admin: every deposit traced from provider state to on-chain hash."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { Secret, TOTP } from "otpauth";
 import { globals, posts, richText, services, tags, testimonials, workExperience } from "./seed-data.mjs";
@@ -198,37 +198,40 @@ const mediaMimeType = (filename) => ({
   ".png": "image/png",
 })[extname(filename).toLowerCase()] || "application/octet-stream";
 
-const gallerySources = async (sample) => {
-  const base = new URL("./core-content/images/", import.meta.url);
-  if (sample.projectGalleryDirectory) {
-    const directory = new URL(`${sample.projectGalleryDirectory}/`, base);
-    const names = (await readdir(directory)).filter((name) => /\.(gif|jpe?g|png)$/i.test(name)).sort();
-    return names.map((name) => ({ name, source: new URL(name, directory) }));
-  }
-  return (sample.projectGalleryFiles || []).map((name) => ({ name, source: new URL(name, base) }));
-};
+// Galleries come from the content repo via `npm run content:sync-galleries`.
+const galleries = JSON.parse(
+  await readFile(new URL("./core-content/galleries.json", import.meta.url), "utf8")
+);
 
+// Media is matched by alt text. A match whose caption or role changed is updated in place;
+// --refresh-media also re-uploads the file.
 const uploadProjectGallery = async (sample) => {
-  const sources = await gallerySources(sample);
   const saved = [];
-  for (const [index, asset] of sources.entries()) {
-    const filename = `${sample.slug}-${String(index + 1).padStart(2, "0")}${extname(asset.name).toLowerCase()}`;
-    const alt = `${sample.title} screenshot ${index + 1}`;
-    const existing = await findMediaByAlt(alt);
+  for (const [index, item] of (galleries[sample.slug] || []).entries()) {
+    const metadata = {
+      alt: item.alt,
+      caption: item.caption,
+      usageType: index === 0 ? "cover" : "inline",
+      isPublic: true,
+    };
+    const existing = await findMediaByAlt(item.alt);
+    const unchanged = existing && existing.caption === metadata.caption && existing.usageType === metadata.usageType;
     if (existing && !refreshMedia) {
-      saved.push({ ...existing, sourceName: asset.name });
+      const doc = unchanged
+        ? existing
+        : requireSuccess(
+            await request(`/api/media/${existing.id}`, { method: "PATCH", token, body: metadata }),
+            `Update media ${item.file}`
+          ).doc;
+      saved.push(doc);
       continue;
     }
 
-    const bytes = await readFile(asset.source);
+    const source = new URL(`./core-content/images/${sample.slug}/${item.file}`, import.meta.url);
+    const filename = `${sample.slug}-${String(index + 1).padStart(2, "0")}${extname(item.file).toLowerCase()}`;
     const form = new FormData();
-    form.append("file", new Blob([bytes], { type: mediaMimeType(asset.name) }), filename);
-    form.append("_payload", JSON.stringify({
-      alt,
-      caption: `${sample.title} — screenshot ${index + 1}`,
-      usageType: index === 0 ? "cover" : "inline",
-      isPublic: true,
-    }));
+    form.append("file", new Blob([await readFile(source)], { type: mediaMimeType(item.file) }), filename);
+    form.append("_payload", JSON.stringify(metadata));
     const uploaded = requireSuccess(
       await request(existing ? `/api/media/${existing.id}` : "/api/media", {
         method: existing ? "PATCH" : "POST",
@@ -237,12 +240,8 @@ const uploadProjectGallery = async (sample) => {
       }),
       `${existing ? "Refresh" : "Upload"} media ${filename}`
     );
-    saved.push({ ...(uploaded.doc || uploaded), sourceName: asset.name });
+    saved.push(uploaded.doc || uploaded);
     console.log(`${existing ? "refreshed" : "uploaded"} media: ${filename}`);
-  }
-
-  if (sample.projectGalleryCoverMatch) {
-    saved.sort((a, b) => Number(!a.sourceName.includes(sample.projectGalleryCoverMatch)) - Number(!b.sourceName.includes(sample.projectGalleryCoverMatch)));
   }
   return saved;
 };

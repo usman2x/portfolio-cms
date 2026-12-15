@@ -28,6 +28,7 @@
     "seed:api": "npm run seed:dev",
     "seed:core": "node --env-file=.env scripts/seed-api.mjs --core",
     "seed:dev": "node --env-file=.env scripts/seed-api.mjs --dev",
+    "content:sync-galleries": "node scripts/sync-galleries.mjs",
     "ci": "npm run migrate && npm run build",
     "postinstall": "patch-package"
   },
