@@ -18,7 +18,7 @@ Building enterprise-grade big data pipelines manually forced engineering teams t
 * The Business: Shifted engineering teams away from manual data infrastructure management, accelerating time-to-production while raising code coverage to 80%.
 
 ## Technical stack
-* Java8
+* Java 8
 * Spring Boot
 * ReactJs
 * Apache Kafka

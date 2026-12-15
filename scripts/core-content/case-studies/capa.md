@@ -18,10 +18,10 @@ Dealerships had to browse dozens of isolated portals to find stock, while wareho
 
 ## Technical stack
 * FastAPI
-* PostgresSQL
+* PostgreSQL
 * OpenAI
 * Cursor, ClaudeAI & Codex
-* QuickBook
+* QuickBooks
 
 ## Links
 1. https://www.coastlineapa.com

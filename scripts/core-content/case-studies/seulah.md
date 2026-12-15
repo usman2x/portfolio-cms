@@ -22,7 +22,7 @@ Manual data validation and fragmented banking databases slowed customer onboardi
 * Java17
 * React Native (JavaScript)
 * Oracle Cloud
-* PostgresSQL
+* PostgreSQL
 
 ## Links
 1. https://www.seulah.sa

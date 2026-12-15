@@ -20,7 +20,7 @@ Processing live audio data requires low-latency, bi-directional communication ch
 * NVIDIA NeMo Automatic Speech Recognition (ASR)
 * Python
 * Angular
-* Java and SpringBoot
+* Java and Spring Boot
 
 ## Links
 1. Demo: [https://drive.google.com/file/d/19rYpThcoqBSdHyA163a_nMHDv8luDS2V/view?usp=drive_link](https://drive.google.com/file/d/19rYpThcoqBSdHyA163a_nMHDv8luDS2V/view?usp=drive_link)

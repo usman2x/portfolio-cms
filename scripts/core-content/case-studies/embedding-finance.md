@@ -19,9 +19,9 @@ Deploying B2B card products typically requires navigating fragmented third-party
 
 ## Technical stack
 * Spring Boot
-* Java8
+* Java 8
 * AWS
-* PostgresSQL
+* PostgreSQL
 * JavaScript
 
 ## Links

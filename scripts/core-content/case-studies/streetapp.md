@@ -20,7 +20,7 @@ The early-stage platform suffered from slow feature delivery, low team morale, a
 
 ## Technical stack
 * FastAPI
-* PostgresSQL (pgvector)
+* PostgreSQL (pgvector)
 * OpenAI
 * LangChain
 * Flutter
