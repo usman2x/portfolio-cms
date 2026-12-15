@@ -8,6 +8,7 @@ type MediaLookupRow = {
   filename?: string | null
   id?: string
   sizes_card_filename?: string | null
+  sizes_large_filename?: string | null
   sizes_og_filename?: string | null
   sizes_thumbnail_filename?: string | null
 }
@@ -68,6 +69,7 @@ const readBlob = async (
 const variantFromFilename = (row: MediaLookupRow, filename: string): string => {
   if (row.filename === filename) return 'original'
   if (row.sizes_card_filename === filename) return 'card'
+  if (row.sizes_large_filename === filename) return 'large'
   if (row.sizes_og_filename === filename) return 'og'
   if (row.sizes_thumbnail_filename === filename) return 'thumbnail'
   return 'original'
@@ -87,7 +89,7 @@ export const GET = async (
   }
 
   const mediaResult = await execute(
-    sql`SELECT id, filename, sizes_card_filename, sizes_og_filename, sizes_thumbnail_filename FROM ${databaseTable('media')} WHERE filename = ${filename} OR sizes_card_filename = ${filename} OR sizes_og_filename = ${filename} OR sizes_thumbnail_filename = ${filename} LIMIT 1`,
+    sql`SELECT id, filename, sizes_card_filename, sizes_large_filename, sizes_og_filename, sizes_thumbnail_filename FROM ${databaseTable('media')} WHERE filename = ${filename} OR sizes_card_filename = ${filename} OR sizes_large_filename = ${filename} OR sizes_og_filename = ${filename} OR sizes_thumbnail_filename = ${filename} LIMIT 1`,
   )
 
   const [mediaRow] = rowsFromQuery<MediaLookupRow>(mediaResult)

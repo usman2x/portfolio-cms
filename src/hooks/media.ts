@@ -62,8 +62,12 @@ export const captureIncomingMediaBlobs: CollectionBeforeOperationHook = ({
 export const persistMediaBlobs: CollectionAfterChangeHook = async ({ context, doc, req }) => {
   const capturedBlobs = (context as ContextLike).mediaBlobs ?? []
   const original = capturedBlobs.find((blob) => blob.variant === 'original')
+  const sizes = (doc as { sizes?: Record<string, { mimeType?: string | null } | undefined> }).sizes
   const generatedSizes = original
-    ? buildSizeBlobs(req.payloadUploadSizes as Record<string, Buffer> | undefined, original.mimeType)
+    ? buildSizeBlobs(
+        req.payloadUploadSizes as Record<string, Buffer> | undefined,
+        (variant) => sizes?.[variant]?.mimeType || original.mimeType,
+      )
     : []
   const blobs = [...capturedBlobs.filter((blob) => blob.variant === 'original'), ...generatedSizes]
   const mediaID = String((doc as { id: string }).id)

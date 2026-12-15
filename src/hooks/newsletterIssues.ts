@@ -1,6 +1,7 @@
 import type {
   CollectionAfterChangeHook,
   CollectionBeforeChangeHook,
+  CollectionBeforeDeleteHook,
   CollectionBeforeValidateHook,
 } from 'payload'
 import { APIError } from 'payload'
@@ -141,4 +142,35 @@ export const createNewsletterIssueOnPublish: CollectionAfterChangeHook = async (
     )
   }
   return doc
+}
+
+// A send must point at its article (newsletter_issues.post_id is NOT NULL), so deleting an article
+// with sends failed with a database error. Unsent drafts and cancelled sends go with the article;
+// any send that has emailed, is emailing or will email subscribers keeps the article, so the
+// newsletter history stays intact. Unpublish such an article instead.
+const BLOCKING_SEND: Partial<Record<NewsletterIssue['status'], string>> = {
+  scheduled: 'has a scheduled newsletter send. Cancel the send first',
+  sending: 'is being sent to subscribers right now. Wait for the send to finish',
+  paused: 'was partly sent to subscribers. Set it to Draft (unpublish) instead',
+  sent: 'was sent to subscribers. Set it to Draft (unpublish) instead',
+}
+
+export const handleNewsletterIssuesOnPostDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  if (!id) return
+  const { docs } = await req.payload.find({
+    collection: 'newsletter-issues',
+    where: { post: { equals: id } },
+    depth: 0,
+    limit: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+  const blocking = docs.find((issue) => BLOCKING_SEND[issue.status])
+  if (blocking) {
+    throw new APIError(`This article ${BLOCKING_SEND[blocking.status]}.`, 400, undefined, true)
+  }
+  for (const issue of docs) {
+    await req.payload.delete({ collection: 'newsletter-issues', id: issue.id, overrideAccess: true, req })
+  }
 }
