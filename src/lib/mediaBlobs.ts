@@ -80,17 +80,18 @@ export const buildBlobsFromRequest = (
     },
   ]
 
-  blobs.push(...buildSizeBlobs(uploadSizes, file.mimetype))
+  blobs.push(...buildSizeBlobs(uploadSizes, () => file.mimetype as string))
 
   return blobs
 }
 
+// A size can have its own format (WebP sizes of a PNG), so each blob takes the size's mime type.
 export const buildSizeBlobs = (
   uploadSizes: Record<string, Buffer> | undefined,
-  mimeType: string,
+  mimeTypeFor: (variant: string) => string,
 ): BlobRecord[] => Object.entries(uploadSizes ?? {}).map(([variant, data]) => ({
   variant,
-  mimeType,
+  mimeType: mimeTypeFor(variant),
   byteSize: data.byteLength,
   data,
 }))

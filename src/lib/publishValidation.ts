@@ -6,6 +6,8 @@ type PartialPost = {
   externalUrl?: string | null
   excerpt?: string
   kind?: 'article' | 'project'
+  projectOutcome?: string | null
+  projectRole?: string | null
   publishedAt?: string | null
   publicationType?: 'native' | 'external'
   slug?: string
@@ -70,6 +72,16 @@ export const assertPublishRequirements = (
     require('content', 'Add content before publishing.', !getNextPostValue(data, originalDoc, 'content'))
   }
   require('publishedAt', 'Set a publish date.', !getNextPostValue(data, originalDoc, 'publishedAt'))
+  // Project cards show the role and outcome. A cover stays optional: projects without images
+  // show the designed placeholder tile.
+  if (kind === 'project') {
+    require('projectRole', 'Add your role before publishing a project.', isBlank(getNextPostValue(data, originalDoc, 'projectRole')))
+    require(
+      'projectOutcome',
+      'Add a one-line outcome before publishing a project.',
+      isBlank(getNextPostValue(data, originalDoc, 'projectOutcome')),
+    )
+  }
 
   if (errors.length > 0) throwFieldErrors(errors)
 }

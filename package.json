@@ -24,6 +24,7 @@
     "migrate:status": "npm run payload migrate:status",
     "db:check": "node --env-file=.env scripts/check-db-connection.mjs",
     "reset:totp": "node --env-file=.env scripts/reset-totp.mjs",
+    "media:regenerate": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_CONFIG_PATH=src/payload.config.ts payload run scripts/regenerate-media-sizes.ts",
     "seed:api": "npm run seed:dev",
     "seed:core": "node --env-file=.env scripts/seed-api.mjs --core",
     "seed:dev": "node --env-file=.env scripts/seed-api.mjs --dev",
