@@ -5,11 +5,11 @@ Quoting complex industrial, domestic, and sewerage pumping systems required days
 
 ## Engineering features & direct impact
 
-* Integrated CRM Configurator Engine: Embeds a complete Configure, Price, Quote (CPQ) system into the native CRM portal, enabling sales teams to configure complex pumps for household, industrial, and sewerage applications in minutes instead of hours.
-* In-Memory Pub-Sub Engine: Processes simultaneous quotation requests through a custom in-memory Pub-Sub model, allowing users to create, update, and manage multiple complex quotes concurrently without system lag.
-* Native Quote Grouping Framework: Implements structural quotation grouping and subgrouping capabilities directly into the core application layer, eliminating dependencies on expensive third-party tools.
-* Persistent JSON Data Layer: Powers a custom, multi-level expanding frontend interface using a lightweight Java 8 JSON storage backend, optimizing the speed at which clients view and manipulate identical pump configurations.
-* Technical Team Leadership: Scaled delivery capabilities by vetting over 20 candidates, onboarding 5+ engineers, and establishing knowledge-sharing pipelines that drastically cut team onboarding cycles.
+* Integrated CRM configurator engine: Embeds a complete Configure, Price, Quote (CPQ) system into the native CRM portal, enabling sales teams to configure complex pumps for household, industrial, and sewerage applications in minutes instead of hours.
+* In-memory pub-sub engine: Processes simultaneous quotation requests through a custom in-memory Pub-Sub model, allowing users to create, update, and manage multiple complex quotes concurrently without system lag.
+* Native quote grouping framework: Implements structural quotation grouping and subgrouping capabilities directly into the core application layer, eliminating dependencies on expensive third-party tools.
+* Persistent JSON data layer: Powers a custom, multi-level expanding frontend interface using a lightweight Java 8 JSON storage backend, optimizing the speed at which clients view and manipulate identical pump configurations.
+* Technical team leadership: Scaled delivery capabilities by vetting over 20 candidates, onboarding 5+ engineers, and establishing knowledge-sharing pipelines that drastically cut team onboarding cycles.
 
 ## Technical stack
 * Java

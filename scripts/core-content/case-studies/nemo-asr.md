@@ -5,22 +5,22 @@ Processing live audio data requires low-latency, bi-directional communication ch
 
 ## Engineering features & direct impact
 
-* Low-Latency WebSocket Middleware: Deploys a full-duplex Java Spring Boot WebSocket server to handle concurrent, bi-directional audio binary streaming and immediate text transcription returns.
-* Hardware-Accelerated AI Bridge: Connects the core enterprise Java middleware layer to a standalone, Python-based NVIDIA NeMo Automatic Speech Recognition (ASR) engine for high-throughput voice processing.
-* Reactive Streaming Frontend: Architects an asynchronous Angular application that captures live user audio inputs, streaming chunked binary packets across the tech stack without blocking the UI thread.
-* Cross-Stack Event Coordination: Standardizes internal data models between the TypeScript frontend, Java orchestration engine, and Python AI service to maintain cross-stack message order and structural consistency.
+* Low-latency WebSocket middleware: Deploys a full-duplex Java Spring Boot WebSocket server to handle concurrent, bi-directional audio binary streaming and immediate text transcription returns.
+* Hardware-accelerated AI bridge: Connects the core enterprise Java middleware layer to a standalone, Python-based NVIDIA NeMo Automatic Speech Recognition (ASR) engine for high-throughput voice processing.
+* Reactive streaming frontend: Architects an asynchronous Angular application that captures live user audio inputs, streaming chunked binary packets across the tech stack without blocking the UI thread.
+* Cross-stack event coordination: Standardizes internal data models between the TypeScript frontend, Java orchestration engine, and Python AI service to maintain cross-stack message order and structural consistency.
 
 
 ## The bottom line
 
-* The System: Connected an Angular client interface directly to deep learning hardware nodes using a scalable, reactive WebSocket framework.
-* The Business: Delivered a responsive, real-time speech-to-text platform tailored to client requirements with zero perceptible transcription delay.
+* The system: Connected an Angular client interface directly to deep learning hardware nodes using a scalable, reactive WebSocket framework.
+* The business: Delivered a responsive, real-time speech-to-text platform tailored to client requirements with zero perceptible transcription delay.
 
 ## Technical stack
 * NVIDIA NeMo Automatic Speech Recognition (ASR)
 * Python
 * Angular
-* Java and SpringBoot
+* Java and Spring Boot
 
 ## Links
 1. Demo: [https://drive.google.com/file/d/19rYpThcoqBSdHyA163a_nMHDv8luDS2V/view?usp=drive_link](https://drive.google.com/file/d/19rYpThcoqBSdHyA163a_nMHDv8luDS2V/view?usp=drive_link)
