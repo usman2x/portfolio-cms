@@ -2,7 +2,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
 import { isStaff, isStaffOrPublished, publicAccess, totpPublicRead } from '@/access/isAdmin'
-import { createNewsletterIssueOnPublish } from '@/hooks/newsletterIssues'
+import { createNewsletterIssueOnPublish, handleNewsletterIssuesOnPostDelete } from '@/hooks/newsletterIssues'
 import {
   enforcePublishRequirements,
   markPublishedMediaAsPublic,
@@ -44,6 +44,7 @@ export const Posts: CollectionConfig = {
   hooks: {
     afterChange: [markPublishedMediaAsPublic, triggerPublishedPostUiDeploy, createNewsletterIssueOnPublish],
     beforeChange: [enforcePublishRequirements],
+    beforeDelete: [handleNewsletterIssuesOnPostDelete],
     beforeValidate: [setPostDefaults],
   },
   fields: [
