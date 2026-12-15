@@ -14,7 +14,7 @@ Manual data validation and fragmented banking databases slowed customer onboardi
 
 ## The bottom line
 
-* The system: Scaled seamlessly to support 25K+ active loan accounts via an adaptable, modular backend.
+* The system: Scaled to 25K+ customers on an adaptable, modular backend.
 * The business: Cut operational overhead by replacing manual underwriting with instant, automated regulatory approval workflows.
 
 ## Technical stack

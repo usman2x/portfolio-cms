@@ -120,6 +120,9 @@ fields `emailSent`, `downloadToken` (hidden), `linkExpiresAt`, `downloadCount`,
 `firstDownloadedAt`, `lastDownloadedAt`, plus `sourceUrl` and `userAgent`. Created only through the
 submit endpoint; admin-only to read.
 
+Contact and handbook requests older than two years are deleted once a day (`src/lib/retention.ts`,
+started from `onInit` with the newsletter sender), as the privacy page promises.
+
 ### Newsletter Subscribers (`subscribers`)
 
 Double opt-in list: `email` (unique), `status` (`pending`, `confirmed`, `unsubscribed`, `spam`),
