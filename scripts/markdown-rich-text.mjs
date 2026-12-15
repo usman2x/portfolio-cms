@@ -1,7 +1,10 @@
 const textNode = (text) => ({ detail: 0, format: 0, mode: "normal", style: "", text, type: "text", version: 1 });
+// Emphasis markers are dropped everywhere except inside URLs, where `_` is part of the address.
 const cleanInlineMarkdown = (text) => text
   .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
-  .replace(/[*_`~]+/g, "")
+  .split(/(https?:\/\/[^\s)\]]+)/)
+  .map((part, index) => (index % 2 ? part : part.replace(/[*_`~]+/g, "")))
+  .join("")
   .trim();
 
 const inlineNodes = (text) => {

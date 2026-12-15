@@ -5,13 +5,13 @@ Enterprise organizations lack central visibility into their distributed data ass
 
 ## Engineering features & direct impact
 
-* Serverless query & ADF lineage parser: Extracts pipeline metadata from complex, parameterized Azure Data Factory instances alongside Azure Synapse serverless SQL queries to map dynamic relationships and end-to-end data journeys.
-* Unified Snowflake cataloging connector: Integrates streams, security tagging, and relationship cataloging directly into a single Snowflake scanner, eliminating customer reliance on external lineage-tracking utilities.
-* Cloud-agnostic Databricks scanner: Designs modular, secure Databricks metadata extractors that maintain cross-cloud compatibility across both AWS and Azure environments.
-* External lineage cross-cataloger: Leads the core integration layer for dbt, Databricks, and Azure Synapse, standardizing distinct metadata schemas into a unified, normalized governance format.
-* Optimized memory ETL pipelines: Restructures embedded H2 database query indexes and refactors Groovy/Python scripts, slashing operational memory consumption while accelerating scanner execution speeds by 10% to 20%.
-* System-wide vulnerability hardening: Identifies and remediates critical SQL injection exploits across 25+ distinct data platform scanners to achieve a 99% system protection rate.
-* High-availability GitOps migration: Migrates legacy Jenkins pipelines over to automated GitLab CI/CD workflows, cutting developer maintenance overhead while guaranteeing 24/7 scanning infrastructure availability.
+* Serverless query & ADF lineage parser: Extracted pipeline metadata from complex, parameterized Azure Data Factory instances alongside Azure Synapse serverless SQL queries to map dynamic relationships and end-to-end data journeys.
+* Unified Snowflake cataloging connector: Integrated streams, security tagging, and relationship cataloging directly into a single Snowflake scanner, eliminating customer reliance on external lineage-tracking utilities.
+* Cloud-agnostic Databricks scanner: Designed modular, secure Databricks metadata extractors that maintain cross-cloud compatibility across both AWS and Azure environments.
+* External lineage cross-cataloger: Led the core integration layer for dbt, Databricks, and Azure Synapse, standardizing distinct metadata schemas into a unified, normalized governance format.
+* Optimized memory ETL pipelines: Restructured embedded H2 database query indexes and refactored Groovy/Python scripts, slashing operational memory consumption while accelerating scanner execution speeds by 10% to 20%.
+* System-wide vulnerability hardening: Identified and fixed SQL injection vulnerabilities across 25+ data platform scanners.
+* High-availability GitOps migration: Migrated legacy Jenkins pipelines over to automated GitLab CI/CD workflows, cutting developer maintenance overhead.
 
 
 ## The bottom line

@@ -7,14 +7,14 @@ Warehouses struggled to scale sales because selling to external dealerships requ
 Dealerships had to browse dozens of isolated portals to find stock, while warehouse admins lacked any predictive tools to forecast costs or order demand.
 
 ## Technical solutions & direct results
-1. Zero-friction QuickBooks onboarding: I built automated background data pipelines that pull legacy products, past orders, and customer profiles instantly upon connection, eliminating manual cleanup for new warehouses.
+1. Zero-friction QuickBooks onboarding: I built automated background data pipelines that pull legacy products, past orders, and customer profiles as soon as a warehouse connects, eliminating manual cleanup for new warehouses.
 2. Multi-tenant ERP architecture: I designed an isolated database schema that safely hosts multiple ERP networks simultaneously, enabling the platform to scale to new accounting software without risking data leaks.
 3. LLM order forecasting & cost tracking: I developed an AI data pipeline that analyzes historical purchasing habits to predict future dealership stock needs, populating an admin dashboard with automated, itemized cost margins.
 4. The single-portal experience: I engineered a real-time synchronization engine for products, prices, discounts, orders, and invoices, allowing dealerships to buy from a wide network of warehouses within a single portal.
 
 ## The bottom line
-1. For warehouses: Sell and ship inventory globally without ever leaving your primary, day-to-day ERP software.
-2. For dealerships: Source from an endless aisle of warehouse inventories through a single, unified screen.
+1. For warehouses: Sell to dealerships without leaving your primary, day-to-day ERP software.
+2. For dealerships: Source stock from many warehouses through a single screen.
 
 ## Technical stack
 * FastAPI

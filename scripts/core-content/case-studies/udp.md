@@ -5,16 +5,16 @@ Building enterprise-grade big data pipelines manually forced engineering teams t
 
 ## Engineering features & direct impact
 
-* Low-code ingestion engine: Integrates diverse database protocols, Kafka data streams, RESTful APIs, and flat-file assets into an abstracted ingestion layer, allowing self-service pipeline creation via declarative YAML workflows.
-* Orchestrated job telemetry: Embeds fault-tolerant Notebook and workflow APIs directly into managed Apache Airflow instances, exposing deep, real-time metrics on executing Apache Beam and Spark big data jobs.
-* Automated validation framework: Executes automated, end-to-end integration tests for high-volume ETL use cases, significantly cutting down manual validation cycles while maintaining system accuracy.
-* Hardened security & CI/CD pipelines: Embeds SonarQube quality gates directly inside automated deployment pipelines, completely eliminating P1 severity bugs and reducing OWASP web vulnerabilities across codebases.
-* Rigorous coverage optimization: Drives test suite engineering across multiple backend source repositories, expanding overall test code coverage from an unstable 10% up to an enterprise-grade 80%.
-* Agile engineering leadership: Directs cross-functional sprint execution pipelines under strict production SLA metrics, guaranteeing zero operational escalations during critical system upgrades.
+* Low-code ingestion engine: Integrated diverse database protocols, Kafka data streams, RESTful APIs, and flat-file assets into an abstracted ingestion layer, allowing self-service pipeline creation via declarative YAML workflows.
+* Orchestrated job telemetry: Embedded fault-tolerant Notebook and workflow APIs directly into managed Apache Airflow instances, exposing deep, real-time metrics on executing Apache Beam and Spark big data jobs.
+* Automated validation framework: Executed automated, end-to-end integration tests for high-volume ETL use cases, significantly cutting down manual validation cycles while maintaining system accuracy.
+* Hardened security & CI/CD pipelines: Embedded SonarQube quality gates directly inside automated deployment pipelines, reducing P1 severity bugs and OWASP web vulnerabilities across codebases.
+* Rigorous coverage optimization: Drove test suite engineering across multiple backend source repositories, expanding overall test code coverage from 10% to 80%.
+* Agile engineering leadership: Directed cross-functional sprint execution pipelines under strict production SLA metrics, with no operational escalations during critical system upgrades.
 
 ## The bottom line
 
-* The system: Delivered a centralized, secure data orchestration ecosystem capable of processing massive enterprise data volumes through standardized Spark and Airflow templates.
+* The system: Delivered a centralized, secure data orchestration ecosystem for large enterprise data volumes through standardized Spark and Airflow templates.
 * The business: Shifted engineering teams away from manual data infrastructure management, accelerating time-to-production while raising code coverage to 80%.
 
 ## Technical stack

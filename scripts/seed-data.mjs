@@ -272,7 +272,7 @@ export const workExperience = [
     summary:
       "Owned an early-stage AI product end to end and served as technical architect for a multi-vendor auto-parts network.",
     highlights: [
-      "Turned StreetApp around: stabilised the team and codebase, simplified onboarding and launched subscriptions, holding user retention at 80%.",
+      "Turned StreetApp around: stabilised the team and codebase, simplified onboarding and launched subscriptions, with 80% of users retained.",
       "Architected CAPA's warehouse-to-dealership network on QuickBooks and Odoo sync, so warehouses sell to dealerships from their own ERP.",
       "Built LLM-based just-in-time order prediction with cost monitoring and caching to keep forecasts fast and affordable.",
     ],
@@ -344,7 +344,7 @@ export const workExperience = [
     summary:
       "Customised an enterprise CPQ engine for a major German pump manufacturer while leading and growing a Java team.",
     highlights: [
-      "Cut quotation cycles for complex industrial pump systems from days to minutes inside the client's CRM.",
+      "Cut quotation cycles for complex industrial pump systems from days to hours inside the client's CRM.",
       "Led three developers, interviewed 20+ candidates, and hired and trained five team members.",
     ],
   },
@@ -425,8 +425,8 @@ export const globals = {
     ].map((text) => ({ text })),
     proofStats: [
       { value: "25K+", label: "customers on a lending platform scaled in Saudi Arabia" },
-      { value: "80%", label: "user retention after an AI marketplace turnaround" },
-      { value: "Minutes", label: "to quote complex industrial systems, down from days" },
+      { value: "80%", label: "of users retained after an AI marketplace turnaround" },
+      { value: "Hours", label: "to quote complex industrial systems, down from days" },
       { value: "10+", label: "years taking products from idea to production" },
     ],
     writingsTitle: "Articles",
@@ -621,7 +621,7 @@ export const globals = {
   },
   "project-template": {
     backLabel: "Back to all projects",
-    stackLabel: "Tech stack",
+    stackLabel: "Topics",
     linkLabel: "Project link",
     defaultLinkLabel: "View external reference",
     linkDescription:
@@ -965,7 +965,7 @@ const projectEnhancements = {
   },
   "streetapp-ai-marketplace": {
     projectRole: "Senior Product Engineer",
-    projectOutcome: "80% user retention and the platform's first subscription revenue",
+    projectOutcome: "80% of users retained and the platform's first subscription revenue",
     publishedAt: projectOrderDate(2),
     referenceCaseStudy: "streetapp.md",
   },
@@ -983,7 +983,7 @@ const projectEnhancements = {
   },
   "enterprise-cpq-engine": {
     projectRole: "Full-Stack Java Engineer and Team Lead",
-    projectOutcome: "Complex industrial quotes in minutes instead of days, inside the CRM",
+    projectOutcome: "Complex industrial quotes in hours instead of days, inside the CRM",
     publishedAt: projectOrderDate(5),
     referenceCaseStudy: "cpq.md",
   },

@@ -41,6 +41,7 @@ import { SystemPages } from '@/globals/SystemPages'
 import { TestimonialsPage } from '@/globals/TestimonialsPage'
 import { emailAdapter } from '@/lib/email'
 import { startNewsletterTicker } from '@/lib/newsletterSender'
+import { startRetentionTimer } from '@/lib/retention'
 import { migrations } from '@/migrations'
 import { rebuildUIEndpoint } from '@/endpoints/rebuildUI'
 import { withSentenceCaseLabels } from '@/lib/sentenceCaseLabels'
@@ -114,7 +115,10 @@ export default buildConfig({
     HandbookSettings,
   ].map(withSentenceCaseLabels),
   email: emailAdapter(),
-  onInit: startNewsletterTicker,
+  onInit: async (payload) => {
+    await startNewsletterTicker(payload)
+    startRetentionTimer(payload)
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,
